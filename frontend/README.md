@@ -13,7 +13,7 @@ Next.js frontend for the Don Bosco Tech Africa Digital Appraisal System.
 
 ## Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
 - Django backend running on http://localhost:8000
 
@@ -29,12 +29,7 @@ cd frontend
 npm install
 ```
 
-3. Create environment file:
-```bash
-cp .env.local.example .env.local
-```
-
-4. Configure environment variables in `.env.local`:
+3. Configure environment variables in `.env.local`:
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000/api
 NEXT_PUBLIC_APP_NAME=DBTA Digital Appraisal System
@@ -68,8 +63,13 @@ npm start
 src/
 ├── app/                      # Next.js App Router pages
 │   ├── director/            # Director dashboard pages
+│   │   └── dashboard/       # Director dashboard with live statistics
 │   ├── employee/             # Employee self-assessment pages
+│   │   ├── dashboard/       # Employee dashboard with appraisal list
+│   │   └── appraisals/[id]/ # Self-assessment form
 │   ├── supervisor/           # Supervisor review pages
+│   │   ├── dashboard/       # Supervisor dashboard with pending reviews
+│   │   └── appraisals/[id]/ # Supervisor review form
 │   ├── login/                # Login page
 │   ├── unauthorized/         # Unauthorized access page
 │   ├── layout.tsx            # Root layout
@@ -97,23 +97,25 @@ src/
 - Automatic redirect to appropriate dashboard based on role
 
 ### Director Dashboard
-- Overview statistics (total, completed, pending appraisals)
-- Department breakdown
-- Grade distribution
-- Supervisor workload tracking
-- Recent appraisals list
+- Live statistics from database (total employees, self assessments, pending approval, finalized, etc.)
+- Supervisor workload tracking with pending/completed/overdue counts
+- Recent appraisals list with status tracking
+- Clean, card-based UI with DBTA branding
 
 ### Employee Dashboard
-- List of personal appraisals
-- Quick actions (start new appraisal)
-- Status tracking
-- Self-assessment form with ratings and comments
+- List of personal appraisals with status tracking
+- Quick stats (completed, in progress, total)
+- Self-assessment form with section-by-section rating inputs
+- Draft save and submit functionality
+- Read-only mode for submitted/finalized appraisals
 
 ### Supervisor Dashboard
-- Pending reviews list
+- Pending reviews queue with employee self-assessments
 - Completed reviews list
 - Team appraisal overview
-- Cross-scoring interface with employee self-assessment comparison
+- Supervisor review form with employee rating comparison
+- Return for revision functionality with mandatory reason
+- Independent supervisor rating input
 
 ## Design System
 
@@ -137,6 +139,20 @@ The frontend communicates with the Django backend REST API:
 - **Base URL**: Configured via `NEXT_PUBLIC_API_URL`
 - **Authentication**: Session-based (cookies)
 - **CORS**: Configured in Django settings
+
+### API Endpoints Used
+- `/api/users/login/` - Login
+- `/api/users/logout/` - Logout
+- `/api/users/profiles/me/` - Current user profile
+- `/api/appraisals/` - Appraisal list
+- `/api/appraisals/{id}/` - Appraisal details
+- `/api/appraisals/{id}/ratings/` - Appraisal ratings
+- `/api/appraisals/{id}/ratings/bulk/` - Bulk update ratings
+- `/api/appraisals/{id}/submit_self_assessment/` - Submit self-assessment
+- `/api/appraisals/{id}/submit_supervisor_assessment/` - Submit supervisor assessment
+- `/api/appraisals/{id}/return_for_revision/` - Return for revision
+- `/api/appraisals/dashboard_stats/` - Director dashboard statistics
+- `/api/appraisals/supervisor_workload/` - Supervisor workload
 
 ## Security Features
 
@@ -196,4 +212,4 @@ NODE_ENV=production
 
 ## License
 
-Copyright © 2025 Don Bosco Tech Africa. All rights reserved.
+Copyright © 2026 Don Bosco Tech Africa. All rights reserved.
