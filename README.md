@@ -35,7 +35,17 @@ The Don Bosco Tech Africa (DBTA) Digital Employee Performance Appraisal System i
 │   ├── security-and-privacy.md    # Security controls and privacy measures
 │   ├── user-guide.md              # Employee and supervisor instructions
 │   └── admin-guide.md             # Director and administrator instructions
-├── backend/                       # Django backend (to be created)
+├── backend/                       # Django backend
+│   ├── config/                    # Django project configuration
+│   ├── users/                     # User management app
+│   ├── templates/                 # Appraisal templates app
+│   ├── appraisals/                # Appraisal data app
+│   ├── workflow/                  # Workflow and notifications app
+│   ├── audit/                     # Audit logging app
+│   ├── manage.py
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── .env
 ├── frontend/                      # Next.js frontend (to be created)
 ├── full_criteria_extraction.json  # Extracted template data
 └── README.md                      # This file
@@ -55,8 +65,8 @@ The Don Bosco Tech Africa (DBTA) Digital Employee Performance Appraisal System i
 ### Prerequisites
 
 - Python 3.11+
-- Node.js 18+
-- PostgreSQL 15+
+- Node.js 18+ (for frontend - to be implemented)
+- PostgreSQL 15+ (optional - will use SQLite for development if not configured)
 - Git
 
 ### Backend Setup (Django)
@@ -67,7 +77,8 @@ cd backend
 
 # Create virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+# On Windows: venv\Scripts\activate
+# On Linux/Mac: source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
@@ -75,33 +86,29 @@ pip install -r requirements.txt
 # Copy environment variables
 cp .env.example .env
 # Edit .env with your configuration
+# For development, you can leave DB_* fields empty to use SQLite
 
 # Run migrations
 python manage.py migrate
 
-# Create superuser
+# Create superuser (for admin access)
 python manage.py createsuperuser
 
 # Run development server
 python manage.py runserver
 ```
 
+**Access Points:**
+- Django Admin: http://localhost:8000/admin/
+- API Root: http://localhost:8000/api/
+
+**Default Admin Credentials:**
+- Username: admin
+- Password: Admin@123 (change this in production!)
+
 ### Frontend Setup (Next.js)
 
-```bash
-# Navigate to frontend directory
-cd frontend
-
-# Install dependencies
-npm install
-
-# Copy environment variables
-cp .env.example .env.local
-# Edit .env.local with your configuration
-
-# Run development server
-npm run dev
-```
+Frontend implementation is pending. See Project Status below.
 
 ## Development
 
@@ -193,17 +200,46 @@ For support, contact DBTA IT department or refer to the user and administrator g
 
 ## Status
 
-**Phase:** Planning and Documentation Complete
+**Phase:** Implementation in Progress
 
-**Next Steps:**
-1. Review and approve documentation
-2. Set up project structure
-3. Implement authentication and permissions
-4. Implement appraisal templates
-5. Implement scoring engine
-6. Implement workflow
-7. Implement Director dashboard
-8. Testing and deployment
+### Completed (Milestone 1)
+- ✅ Django backend project structure initialized
+- ✅ Database models implemented (users, templates, appraisals, workflow, audit)
+- ✅ Database migrations created and applied
+- ✅ Authentication and permissions framework implemented
+- ✅ Basic API endpoints for user management
+- ✅ Admin interface configured
+
+### In Progress
+- 🔄 Development environment documentation
+- ⏳ Next.js frontend initialization
+- ⏳ Appraisal template import from Excel workbooks
+- ⏳ Scoring engine implementation
+- ⏳ Employee self-assessment workflow
+- ⏳ Supervisor cross-scoring workflow
+- ⏳ Director dashboard
+- ⏳ Automated tests
+
+### Backend API Endpoints (Implemented)
+- `/api/admin/` - Django Admin interface
+- `/api/auth/` - Authentication endpoints (login/logout)
+- `/api/users/` - User management
+  - `/api/users/departments/` - Department CRUD
+  - `/api/users/job-roles/` - Job role CRUD
+  - `/api/users/profiles/` - User profile management
+  - `/api/users/profiles/me/` - Current user's profile
+  - `/api/users/supervisor-assignments/` - Supervisor assignments
+
+### Pending Implementation
+- Template management API endpoints
+- Appraisal workflow API endpoints
+- Scoring engine service
+- Workflow state management
+- Audit logging service
+- Section D supervisor feedback workflow
+- Director dashboard statistics
+- Reports and exports
+- Frontend (Next.js)
 
 ## Decisions Requiring DBTA Approval
 
