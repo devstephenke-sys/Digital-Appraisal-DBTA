@@ -3,24 +3,20 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
-import { Appraisal, Section, Rating, AppraisalTemplate } from '@/types';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAppStore } from '@/lib/store';
 
-export default function SupervisorReviewPage() {
+export default function SupervisorAppraisalDetail() {
   const params = useParams();
   const router = useRouter();
   const user = useAppStore((state) => state.user);
-  const [appraisal, setAppraisal] = useState<Appraisal | null>(null);
-  const [template, setTemplate] = useState<AppraisalTemplate | null>(null);
-  const [ratings, setRatings] = useState<Record<number, any>>({});
-  const [overallComment, setOverallComment] = useState('');
-  const [returnComment, setReturnComment] = useState('');
+  const [appraisal, setAppraisal] = useState<any>(null);
+  const [supervisorRatings, setSupervisorRatings] = useState<Record<number, { rating: number; comment: string }>>({});
+  const [returnReason, setReturnReason] = useState('');
+  const [showReturnModal, setShowReturnModal] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
-  const [showReturnDialog, setShowReturnDialog] = useState(false);
 
   useEffect(() => {
     if (user?.role !== 'supervisor') {
@@ -29,88 +25,96 @@ export default function SupervisorReviewPage() {
     }
 
     loadAppraisal();
-  }, [user, params.id]);
+  }, [params.id, user]);
 
   const loadAppraisal = async () => {
     try {
       setIsLoading(true);
-      const appraisalData = await api.getAppraisal(Number(params.id));
-      setAppraisal(appraisalData);
-      setTemplate(appraisalData.template);
+      const data = await api.getAppraisal(Number(params.id));
+      setAppraisal(data);
 
-      // Load existing ratings
+      // Load existing supervisor ratings
       const ratingsData = await api.getRatings(Number(params.id));
-      const ratingsMap: Record<number, any> = {};
-      ratingsData.forEach((r: Rating) => {
-        ratingsMap[r.indicator] = {
-          employee_score: r.employee_score,
-          employee_comment: r.employee_comment,
-          supervisor_score: r.supervisor_score,
-          supervisor_comment: r.supervisor_comment,
-        };
+      const ratingsMap: Record<number, { rating: number; comment: string }> = {};
+      ratingsData.forEach((r: any) => {
+        if (r.rating !== null) {
+          ratingsMap[r.indicator] = { rating: r.rating, comment: r.comment || '' };
+        }
       });
-      setRatings(ratingsMap);
+      setSupervisorRatings(ratingsMap);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to load appraisal');
+      setError(err.response?.data?.detail || 'Failed to load appraisal');
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleRatingChange = (indicatorId: number, field: string, value: any) => {
-    setRatings((prev) => ({
+  const handleRatingChange = (indicatorId: number, value: number) => {
+    setSupervisorRatings((prev) => ({
       ...prev,
-      [indicatorId]: {
-        ...prev[indicatorId],
-        [field]: value,
-      },
+      [indicatorId]: { ...prev[indicatorId], rating: value, comment: prev[indicatorId]?.comment || '' }
     }));
   };
 
-  const handleSubmit = async (submitForDirector = false) => {
-    try {
-      setIsSubmitting(true);
-      setError('');
+  const handleCommentChange = (indicatorId: number, value: string) => {
+    setSupervisorRatings((prev) => ({
+      ...prev,
+      [indicatorId]: { ...prev[indicatorId], rating: prev[indicatorId]?.rating || 0, comment: value }
+    }));
+  };
 
-      // Bulk update ratings
-      const ratingsArray = Object.entries(ratings).map(([indicatorId, data]) => ({
+  const handleSave = async () => {
+    try {
+      setIsSaving(true);
+      const ratingUpdates = Object.entries(supervisorRatings).map(([indicatorId, data]) => ({
         indicator: Number(indicatorId),
-        supervisor_score: data.supervisor_score,
-        supervisor_comment: data.supervisor_comment,
+        rating: data.rating,
+        comment: data.comment
       }));
 
-      await api.bulkUpdateRatings(Number(params.id), { ratings: ratingsArray });
-
-      if (submitForDirector) {
-        await api.submitAppraisal(Number(params.id));
-        setSuccess(true);
-        setTimeout(() => router.push('/supervisor/dashboard'), 2000);
-      } else {
-        alert('Draft saved successfully');
-      }
+      await api.bulkUpdateRatings(Number(params.id), { ratings: ratingUpdates });
+      alert('Draft saved successfully');
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to save appraisal');
+      alert('Failed to save: ' + (err.response?.data?.detail || 'Unknown error'));
     } finally {
-      setIsSubmitting(false);
+      setIsSaving(false);
     }
   };
 
-  const handleReturn = async () => {
-    if (!returnComment.trim()) {
-      setError('Please provide a reason for returning the appraisal');
+  const handleSubmit = async () => {
+    if (!confirm('Are you sure you want to submit your supervisor assessment?')) {
       return;
     }
 
     try {
-      setIsSubmitting(true);
-      await api.returnAppraisal(Number(params.id), returnComment);
-      setShowReturnDialog(false);
-      setSuccess(true);
-      setTimeout(() => router.push('/supervisor/dashboard'), 2000);
+      setIsSaving(true);
+      await handleSave();
+      await api.submitSupervisorAssessment(Number(params.id));
+      alert('Supervisor assessment submitted successfully');
+      router.push('/supervisor/dashboard');
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to return appraisal');
+      alert('Failed to submit: ' + (err.response?.data?.detail || 'Unknown error'));
     } finally {
-      setIsSubmitting(false);
+      setIsSaving(false);
+    }
+  };
+
+  const handleReturn = async () => {
+    if (!returnReason.trim()) {
+      alert('Please provide a reason for returning this appraisal');
+      return;
+    }
+
+    try {
+      setIsSaving(true);
+      await api.returnAppraisal(Number(params.id), returnReason);
+      alert('Appraisal returned for revision');
+      setShowReturnModal(false);
+      router.push('/supervisor/dashboard');
+    } catch (err: any) {
+      alert('Failed to return: ' + (err.response?.data?.detail || 'Unknown error'));
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -124,7 +128,7 @@ export default function SupervisorReviewPage() {
     );
   }
 
-  if (error && !appraisal) {
+  if (error) {
     return (
       <DashboardLayout title="Supervisor Review">
         <div className="bg-red-50 border border-red-200 rounded-md p-4">
@@ -134,204 +138,150 @@ export default function SupervisorReviewPage() {
     );
   }
 
-  if (success) {
+  if (!appraisal?.template_version?.sections) {
     return (
       <DashboardLayout title="Supervisor Review">
-        <div className="bg-green-50 border border-green-200 rounded-md p-6">
-          <div className="flex items-center space-x-3">
-            <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-            <div>
-              <h3 className="text-lg font-semibold text-green-800">Review Completed</h3>
-              <p className="text-green-700">The appraisal has been submitted for director review.</p>
-            </div>
-          </div>
-        </div>
+        <p className="text-slate-500">No template found for this appraisal</p>
       </DashboardLayout>
     );
   }
 
-  const isReadOnly = appraisal?.status === 'completed' || appraisal?.status === 'director_review';
+  const canEdit = appraisal.status === 'SELF_SUBMITTED';
 
   return (
-    <DashboardLayout title={`Supervisor Review - ${template?.name}`}>
-      {error && (
-        <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-6">
-          <p className="text-red-800">{error}</p>
-        </div>
-      )}
-
-      {/* Appraisal Info */}
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <p className="text-sm text-slate-600">Employee</p>
-            <p className="font-medium text-slate-900">
-              {appraisal?.employee.first_name} {appraisal?.employee.last_name}
-            </p>
-          </div>
-          <div>
-            <p className="text-sm text-slate-600">Period</p>
-            <p className="font-medium text-slate-900">
-              {appraisal?.period_start && new Date(appraisal.period_start).toLocaleDateString()} -{' '}
-              {appraisal?.period_end && new Date(appraisal.period_end).toLocaleDateString()}
-            </p>
-          </div>
-          <div>
-            <p className="text-sm text-slate-600">Status</p>
-            <p className="font-medium text-slate-900 capitalize">{appraisal?.status?.replace('_', ' ')}</p>
-          </div>
-          <div>
-            <p className="text-sm text-slate-600">Employee Self-Score</p>
-            <p className="font-medium text-slate-900">
-              {appraisal?.employee_score ? appraisal.employee_score.toFixed(1) : '-'}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {template?.sections.map((section) => (
-        <div key={section.id} className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
-          <h3 className="text-lg font-semibold text-slate-900 mb-2">{section.name}</h3>
-          {section.description && <p className="text-sm text-slate-600 mb-4">{section.description}</p>}
-          <p className="text-sm text-slate-500 mb-4">Weight: {section.weight}%</p>
-
-          <div className="space-y-6">
-            {section.indicators.map((indicator) => (
-              <div key={indicator.id} className="border-t border-slate-200 pt-4">
-                <h4 className="font-medium text-slate-900 mb-2">{indicator.criterion}</h4>
-                {indicator.description && (
-                  <p className="text-sm text-slate-600 mb-3">{indicator.description}</p>
-                )}
-                <p className="text-sm text-slate-500 mb-3">Max Score: {indicator.max_score}</p>
-
-                {/* Employee Assessment */}
-                <div className="bg-slate-50 rounded-md p-4 mb-4">
-                  <h5 className="text-sm font-medium text-slate-700 mb-2">Employee Self-Assessment</h5>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <p className="text-sm text-slate-600">Score: {ratings[indicator.id]?.employee_score || '-'}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-600">
-                        Comment: {ratings[indicator.id]?.employee_comment || 'No comment'}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Supervisor Assessment */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">
-                      Your Score (0-{indicator.max_score})
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      max={indicator.max_score}
-                      step="0.1"
-                      value={ratings[indicator.id]?.supervisor_score || ''}
-                      onChange={(e) =>
-                        handleRatingChange(indicator.id, 'supervisor_score', parseFloat(e.target.value) || 0)
-                      }
-                      disabled={isReadOnly}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 disabled:bg-slate-100"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">
-                      Your Comments
-                    </label>
-                    <textarea
-                      value={ratings[indicator.id]?.supervisor_comment || ''}
-                      onChange={(e) =>
-                        handleRatingChange(indicator.id, 'supervisor_comment', e.target.value)
-                      }
-                      disabled={isReadOnly}
-                      rows={2}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 disabled:bg-slate-100"
-                      placeholder="Add your assessment comments..."
-                    />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
-        <h3 className="text-lg font-semibold text-slate-900 mb-4">Overall Comments</h3>
-        <textarea
-          value={overallComment}
-          onChange={(e) => setOverallComment(e.target.value)}
-          disabled={isReadOnly}
-          rows={4}
-          className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 disabled:bg-slate-100"
-          placeholder="Add any overall comments about the employee's performance..."
-        />
-      </div>
-
-      {!isReadOnly && (
-        <div className="flex justify-end space-x-4">
-          <button
-            onClick={() => setShowReturnDialog(true)}
-            disabled={isSubmitting}
-            className="px-4 py-2 border border-red-300 text-red-700 rounded-md hover:bg-red-50 transition-colors disabled:opacity-50"
-          >
-            Return to Employee
-          </button>
-          <button
-            onClick={() => handleSubmit(false)}
-            disabled={isSubmitting}
-            className="px-4 py-2 border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50"
-          >
-            Save Draft
-          </button>
-          <button
-            onClick={() => handleSubmit(true)}
-            disabled={isSubmitting}
-            className="px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-800 transition-colors disabled:opacity-50"
-          >
-            {isSubmitting ? 'Submitting...' : 'Submit to Director'}
-          </button>
-        </div>
-      )}
-
-      {/* Return Dialog */}
-      {showReturnDialog && (
+    <DashboardLayout title="Supervisor Review">
+      {showReturnModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
-            <h3 className="text-lg font-semibold text-slate-900 mb-4">Return Appraisal to Employee</h3>
-            <p className="text-sm text-slate-600 mb-4">
-              Please provide a reason for returning this appraisal to the employee for revision.
-            </p>
+            <h3 className="text-lg font-semibold mb-4">Return for Revision</h3>
             <textarea
-              value={returnComment}
-              onChange={(e) => setReturnComment(e.target.value)}
+              value={returnReason}
+              onChange={(e) => setReturnReason(e.target.value)}
+              placeholder="Reason for returning..."
               rows={4}
-              className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 mb-4"
-              placeholder="Explain why you are returning this appraisal..."
+              className="w-full px-3 py-2 border border-slate-300 rounded-md mb-4"
             />
-            <div className="flex justify-end space-x-3">
+            <div className="flex justify-end space-x-4">
               <button
-                onClick={() => setShowReturnDialog(false)}
-                className="px-4 py-2 border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 transition-colors"
+                onClick={() => setShowReturnModal(false)}
+                className="px-4 py-2 border border-slate-300 rounded-md"
               >
                 Cancel
               </button>
               <button
                 onClick={handleReturn}
-                disabled={isSubmitting}
-                className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors disabled:opacity-50"
+                disabled={isSaving}
+                className="px-4 py-2 bg-orange-600 text-white rounded-md disabled:opacity-50"
               >
-                {isSubmitting ? 'Returning...' : 'Return'}
+                {isSaving ? 'Returning...' : 'Return'}
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      <div className="mb-6">
+        <button
+          onClick={() => router.back()}
+          className="text-slate-600 hover:text-slate-900 mb-4 inline-flex items-center"
+        >
+          ← Back
+        </button>
+        <div className="flex justify-between items-center">
+          <div>
+            <h2 className="text-xl font-semibold text-slate-900">{appraisal.employee_name}</h2>
+            <p className="text-slate-600">{appraisal.template_name} - {appraisal.cycle_name}</p>
+          </div>
+          <span className={`px-3 py-1 text-sm font-medium rounded-full ${
+            appraisal.status === 'FINALIZED' ? 'bg-green-100 text-green-800' :
+            appraisal.status === 'PENDING_APPROVAL' ? 'bg-yellow-100 text-yellow-800' :
+            appraisal.status === 'SELF_SUBMITTED' ? 'bg-blue-100 text-blue-800' :
+            'bg-slate-100 text-slate-800'
+          }`}>
+            {appraisal.status.replace(/_/g, ' ')}
+          </span>
+        </div>
+      </div>
+
+      {appraisal.template_version.sections.map((section: any) => (
+        <div key={section.id} className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
+          <h3 className="text-lg font-semibold text-slate-900 mb-2">
+            {section.section_name} ({section.weight}%)
+          </h3>
+          <p className="text-slate-600 mb-4">{section.description}</p>
+
+          <div className="space-y-4">
+            {section.indicators.map((indicator: any) => {
+              const employeeRating = appraisal.employee_ratings?.find((r: any) => r.indicator === indicator.id);
+              return (
+                <div key={indicator.id} className="border-b border-slate-100 pb-4 last:border-0">
+                  <p className="text-sm font-medium text-slate-900 mb-2">{indicator.indicator_text}</p>
+
+                  <div className="bg-slate-50 p-3 rounded-md mb-3">
+                    <p className="text-xs text-slate-600 mb-1">Employee Rating:</p>
+                    <p className="text-sm font-medium text-slate-900">
+                      {employeeRating?.rating ?? '-'} / {indicator.section?.rating_max || 5}
+                    </p>
+                    {employeeRating?.comment && (
+                      <p className="text-sm text-slate-600 mt-1">"{employeeRating.comment}"</p>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm text-slate-600 mb-1">
+                        Supervisor Rating (0-{indicator.section?.rating_max || 5})
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        max={indicator.section?.rating_max || 5}
+                        value={supervisorRatings[indicator.id]?.rating || 0}
+                        onChange={(e) => handleRatingChange(indicator.id, Number(e.target.value))}
+                        disabled={!canEdit}
+                        className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 disabled:bg-slate-100"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm text-slate-600 mb-1">Supervisor Comment (optional)</label>
+                      <textarea
+                        value={supervisorRatings[indicator.id]?.comment || ''}
+                        onChange={(e) => handleCommentChange(indicator.id, e.target.value)}
+                        disabled={!canEdit}
+                        rows={2}
+                        className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 disabled:bg-slate-100"
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+
+      {canEdit && (
+        <div className="flex justify-end space-x-4">
+          <button
+            onClick={() => setShowReturnModal(true)}
+            className="px-4 py-2 border border-orange-300 text-orange-600 rounded-md hover:bg-orange-50"
+          >
+            Return for Revision
+          </button>
+          <button
+            onClick={handleSave}
+            disabled={isSaving}
+            className="px-4 py-2 border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            {isSaving ? 'Saving...' : 'Save Draft'}
+          </button>
+          <button
+            onClick={handleSubmit}
+            disabled={isSaving}
+            className="px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-800 disabled:opacity-50"
+          >
+            {isSaving ? 'Submitting...' : 'Submit Review'}
+          </button>
         </div>
       )}
     </DashboardLayout>

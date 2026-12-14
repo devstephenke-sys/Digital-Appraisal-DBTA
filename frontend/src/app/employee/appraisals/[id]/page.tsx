@@ -3,22 +3,18 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
-import { Appraisal, Section, Rating, AppraisalTemplate } from '@/types';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAppStore } from '@/lib/store';
 
-export default function AppraisalDetailPage() {
+export default function EmployeeAppraisalDetail() {
   const params = useParams();
   const router = useRouter();
   const user = useAppStore((state) => state.user);
-  const [appraisal, setAppraisal] = useState<Appraisal | null>(null);
-  const [template, setTemplate] = useState<AppraisalTemplate | null>(null);
-  const [ratings, setRatings] = useState<Record<number, any>>({});
-  const [overallComment, setOverallComment] = useState('');
+  const [appraisal, setAppraisal] = useState<any>(null);
+  const [ratings, setRatings] = useState<Record<number, { rating: number; comment: string }>>({});
   const [isLoading, setIsLoading] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
 
   useEffect(() => {
     if (user?.role !== 'employee') {
@@ -27,67 +23,75 @@ export default function AppraisalDetailPage() {
     }
 
     loadAppraisal();
-  }, [user, params.id]);
+  }, [params.id, user]);
 
   const loadAppraisal = async () => {
     try {
       setIsLoading(true);
-      const appraisalData = await api.getAppraisal(Number(params.id));
-      setAppraisal(appraisalData);
-      setTemplate(appraisalData.template);
+      const data = await api.getAppraisal(Number(params.id));
+      setAppraisal(data);
 
       // Load existing ratings
       const ratingsData = await api.getRatings(Number(params.id));
-      const ratingsMap: Record<number, any> = {};
-      ratingsData.forEach((r: Rating) => {
-        ratingsMap[r.indicator] = {
-          employee_score: r.employee_score,
-          employee_comment: r.employee_comment,
-        };
+      const ratingsMap: Record<number, { rating: number; comment: string }> = {};
+      ratingsData.forEach((r: any) => {
+        ratingsMap[r.indicator] = { rating: r.rating, comment: r.comment || '' };
       });
       setRatings(ratingsMap);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to load appraisal');
+      setError(err.response?.data?.detail || 'Failed to load appraisal');
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleRatingChange = (indicatorId: number, field: string, value: any) => {
+  const handleRatingChange = (indicatorId: number, value: number) => {
     setRatings((prev) => ({
       ...prev,
-      [indicatorId]: {
-        ...prev[indicatorId],
-        [field]: value,
-      },
+      [indicatorId]: { ...prev[indicatorId], rating: value, comment: prev[indicatorId]?.comment || '' }
     }));
   };
 
-  const handleSubmit = async (submitForReview = false) => {
-    try {
-      setIsSubmitting(true);
-      setError('');
+  const handleCommentChange = (indicatorId: number, value: string) => {
+    setRatings((prev) => ({
+      ...prev,
+      [indicatorId]: { ...prev[indicatorId], rating: prev[indicatorId]?.rating || 0, comment: value }
+    }));
+  };
 
-      // Bulk update ratings
-      const ratingsArray = Object.entries(ratings).map(([indicatorId, data]) => ({
+  const handleSave = async () => {
+    try {
+      setIsSaving(true);
+      const ratingUpdates = Object.entries(ratings).map(([indicatorId, data]) => ({
         indicator: Number(indicatorId),
-        employee_score: data.employee_score,
-        employee_comment: data.employee_comment,
+        rating: data.rating,
+        comment: data.comment
       }));
 
-      await api.bulkUpdateRatings(Number(params.id), { ratings: ratingsArray });
-
-      if (submitForReview) {
-        await api.submitAppraisal(Number(params.id));
-        setSuccess(true);
-        setTimeout(() => router.push('/employee/dashboard'), 2000);
-      } else {
-        alert('Draft saved successfully');
-      }
+      await api.bulkUpdateRatings(Number(params.id), { ratings: ratingUpdates });
+      alert('Draft saved successfully');
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to save appraisal');
+      alert('Failed to save: ' + (err.response?.data?.detail || 'Unknown error'));
     } finally {
-      setIsSubmitting(false);
+      setIsSaving(false);
+    }
+  };
+
+  const handleSubmit = async () => {
+    if (!confirm('Are you sure you want to submit your self-assessment? You cannot edit after submission.')) {
+      return;
+    }
+
+    try {
+      setIsSaving(true);
+      await handleSave();
+      await api.submitAppraisal(Number(params.id));
+      alert('Self-assessment submitted successfully');
+      router.push('/employee/dashboard');
+    } catch (err: any) {
+      alert('Failed to submit: ' + (err.response?.data?.detail || 'Unknown error'));
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -101,7 +105,7 @@ export default function AppraisalDetailPage() {
     );
   }
 
-  if (error && !appraisal) {
+  if (error) {
     return (
       <DashboardLayout title="Self-Assessment">
         <div className="bg-red-50 border border-red-200 rounded-md p-4">
@@ -111,97 +115,74 @@ export default function AppraisalDetailPage() {
     );
   }
 
-  if (success) {
+  if (!appraisal?.template_version?.sections) {
     return (
       <DashboardLayout title="Self-Assessment">
-        <div className="bg-green-50 border border-green-200 rounded-md p-6">
-          <div className="flex items-center space-x-3">
-            <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-            <div>
-              <h3 className="text-lg font-semibold text-green-800">Appraisal Submitted</h3>
-              <p className="text-green-700">Your self-assessment has been submitted for supervisor review.</p>
-            </div>
-          </div>
-        </div>
+        <p className="text-slate-500">No template found for this appraisal</p>
       </DashboardLayout>
     );
   }
 
-  const isReadOnly = appraisal?.status !== 'draft' && appraisal?.status !== 'returned';
+  const canEdit = !['SELF_SUBMITTED', 'PENDING_APPROVAL', 'FINALIZED'].includes(appraisal.status);
 
   return (
-    <DashboardLayout title={`Self-Assessment - ${template?.name}`}>
-      {error && (
-        <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-6">
-          <p className="text-red-800">{error}</p>
-        </div>
-      )}
-
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
-        <div className="grid grid-cols-2 gap-4">
+    <DashboardLayout title="Self-Assessment">
+      <div className="mb-6">
+        <button
+          onClick={() => router.back()}
+          className="text-slate-600 hover:text-slate-900 mb-4 inline-flex items-center"
+        >
+          ← Back
+        </button>
+        <div className="flex justify-between items-center">
           <div>
-            <p className="text-sm text-slate-600">Period</p>
-            <p className="font-medium text-slate-900">
-              {appraisal?.period_start && new Date(appraisal.period_start).toLocaleDateString()} -{' '}
-              {appraisal?.period_end && new Date(appraisal.period_end).toLocaleDateString()}
-            </p>
+            <h2 className="text-xl font-semibold text-slate-900">{appraisal.template_name}</h2>
+            <p className="text-slate-600">{appraisal.cycle_name}</p>
           </div>
-          <div>
-            <p className="text-sm text-slate-600">Status</p>
-            <p className="font-medium text-slate-900 capitalize">{appraisal?.status?.replace('_', ' ')}</p>
-          </div>
+          <span className={`px-3 py-1 text-sm font-medium rounded-full ${
+            appraisal.status === 'FINALIZED' ? 'bg-green-100 text-green-800' :
+            appraisal.status === 'SELF_SUBMITTED' ? 'bg-blue-100 text-blue-800' :
+            'bg-slate-100 text-slate-800'
+          }`}>
+            {appraisal.status.replace(/_/g, ' ')}
+          </span>
         </div>
       </div>
 
-      {template?.sections.map((section) => (
+      {appraisal.template_version.sections.map((section: any) => (
         <div key={section.id} className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
-          <h3 className="text-lg font-semibold text-slate-900 mb-2">{section.name}</h3>
-          {section.description && <p className="text-sm text-slate-600 mb-4">{section.description}</p>}
-          <p className="text-sm text-slate-500 mb-4">Weight: {section.weight}%</p>
+          <h3 className="text-lg font-semibold text-slate-900 mb-2">
+            {section.section_name} ({section.weight}%)
+          </h3>
+          <p className="text-slate-600 mb-4">{section.description}</p>
 
-          <div className="space-y-6">
-            {section.indicators.map((indicator) => (
-              <div key={indicator.id} className="border-t border-slate-200 pt-4">
-                <h4 className="font-medium text-slate-900 mb-2">{indicator.criterion}</h4>
-                {indicator.description && (
-                  <p className="text-sm text-slate-600 mb-3">{indicator.description}</p>
-                )}
-                <p className="text-sm text-slate-500 mb-3">Max Score: {indicator.max_score}</p>
-
+          <div className="space-y-4">
+            {section.indicators.map((indicator: any) => (
+              <div key={indicator.id} className="border-b border-slate-100 pb-4 last:border-0">
+                <p className="text-sm font-medium text-slate-900 mb-2">{indicator.indicator_text}</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">
-                      Your Score (0-{indicator.max_score})
+                    <label className="block text-sm text-slate-600 mb-1">
+                      Rating (0-{indicator.section?.rating_max || 5})
                     </label>
                     <input
                       type="number"
                       min="0"
-                      max={indicator.max_score}
-                      step="0.1"
-                      value={ratings[indicator.id]?.employee_score || ''}
-                      onChange={(e) =>
-                        handleRatingChange(indicator.id, 'employee_score', parseFloat(e.target.value) || 0)
-                      }
-                      disabled={isReadOnly}
+                      max={indicator.section?.rating_max || 5}
+                      value={ratings[indicator.id]?.rating || 0}
+                      onChange={(e) => handleRatingChange(indicator.id, Number(e.target.value))}
+                      disabled={!canEdit}
                       className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 disabled:bg-slate-100"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">
-                      Comments
-                    </label>
+                    <label className="block text-sm text-slate-600 mb-1">Comment (optional)</label>
                     <textarea
-                      value={ratings[indicator.id]?.employee_comment || ''}
-                      onChange={(e) =>
-                        handleRatingChange(indicator.id, 'employee_comment', e.target.value)
-                      }
-                      disabled={isReadOnly}
+                      value={ratings[indicator.id]?.comment || ''}
+                      onChange={(e) => handleCommentChange(indicator.id, e.target.value)}
+                      disabled={!canEdit}
                       rows={2}
                       className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 disabled:bg-slate-100"
-                      placeholder="Add any supporting comments..."
                     />
                   </div>
                 </div>
@@ -211,33 +192,21 @@ export default function AppraisalDetailPage() {
         </div>
       ))}
 
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
-        <h3 className="text-lg font-semibold text-slate-900 mb-4">Overall Comments</h3>
-        <textarea
-          value={overallComment}
-          onChange={(e) => setOverallComment(e.target.value)}
-          disabled={isReadOnly}
-          rows={4}
-          className="w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900 focus:border-blue-900 disabled:bg-slate-100"
-          placeholder="Add any overall comments about your performance..."
-        />
-      </div>
-
-      {!isReadOnly && (
+      {canEdit && (
         <div className="flex justify-end space-x-4">
           <button
-            onClick={() => handleSubmit(false)}
-            disabled={isSubmitting}
-            className="px-4 py-2 border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50"
+            onClick={handleSave}
+            disabled={isSaving}
+            className="px-4 py-2 border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 disabled:opacity-50"
           >
-            Save Draft
+            {isSaving ? 'Saving...' : 'Save Draft'}
           </button>
           <button
-            onClick={() => handleSubmit(true)}
-            disabled={isSubmitting}
-            className="px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-800 transition-colors disabled:opacity-50"
+            onClick={handleSubmit}
+            disabled={isSaving}
+            className="px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-800 disabled:opacity-50"
           >
-            {isSubmitting ? 'Submitting...' : 'Submit for Review'}
+            {isSaving ? 'Submitting...' : 'Submit Assessment'}
           </button>
         </div>
       )}
