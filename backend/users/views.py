@@ -1,13 +1,56 @@
 from rest_framework import viewsets, permissions, status
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view, permission_classes
 from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.decorators import method_decorator
 from .models import Department, JobRole, UserProfile, SupervisorAssignment
 from .serializers import (
     DepartmentSerializer, JobRoleSerializer, UserSerializer,
     UserProfileSerializer, UserProfileDetailSerializer, SupervisorAssignmentSerializer
 )
 from .permissions import IsDirector, IsOwnerOrSupervisorOrDirector
+
+
+@method_decorator(csrf_exempt, name='dispatch')
+class LoginView(APIView):
+    """Custom login view that handles session authentication"""
+    permission_classes = [permissions.AllowAny]
+    
+    def post(self, request):
+        username = request.data.get('username')
+        password = request.data.get('password')
+        
+        if not username or not password:
+            return Response(
+                {'detail': 'Username and password are required'}, 
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        user = authenticate(request, username=username, password=password)
+        
+        if user is not None:
+            login(request, user)
+            return Response({
+                'detail': 'Login successful',
+                'user': UserSerializer(user).data
+            })
+        else:
+            return Response(
+                {'detail': 'Invalid credentials'}, 
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
+
+class LogoutView(APIView):
+    """Custom logout view"""
+    permission_classes = [permissions.IsAuthenticated]
+    
+    def post(self, request):
+        logout(request)
+        return Response({'detail': 'Logout successful'})
 
 
 class DepartmentViewSet(viewsets.ModelViewSet):
