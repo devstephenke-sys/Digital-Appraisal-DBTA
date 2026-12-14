@@ -1,0 +1,176 @@
+import axios, { AxiosError, AxiosInstance } from 'axios';
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+
+class ApiClient {
+  private client: AxiosInstance;
+
+  constructor() {
+    this.client = axios.create({
+      baseURL: API_URL,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      withCredentials: true, // Important for session-based auth
+      timeout: 30000,
+    });
+
+    // Response interceptor for error handling
+    this.client.interceptors.response.use(
+      (response) => response,
+      (error: AxiosError) => {
+        if (error.response?.status === 401) {
+          // Handle unauthorized - redirect to login
+          if (typeof window !== 'undefined') {
+            window.location.href = '/login';
+          }
+        }
+        return Promise.reject(error);
+      }
+    );
+  }
+
+  // Auth endpoints - Django REST Framework session auth
+  async login(username: string, password: string) {
+    const response = await this.client.post('/users/login/', {
+      username,
+      password,
+    });
+    return response.data;
+  }
+
+  async logout() {
+    await this.client.post('/users/logout/');
+  }
+
+  async getCurrentUser() {
+    const response = await this.client.get('/users/profiles/me/');
+    const profile = response.data;
+    // Transform backend response to frontend User type
+    return {
+      id: profile.user.id,
+      username: profile.user.username,
+      email: profile.user.email,
+      first_name: profile.user.first_name,
+      last_name: profile.user.last_name,
+      role: profile.job_role?.name?.toLowerCase() || 'employee',
+      department: profile.department,
+      job_role: profile.job_role,
+      is_active: profile.user.is_active,
+    };
+  }
+
+  // User management
+  async getUsers() {
+    const response = await this.client.get('/users/');
+    return response.data;
+  }
+
+  async getUser(id: number) {
+    const response = await this.client.get(`/users/${id}/`);
+    return response.data;
+  }
+
+  async getDepartments() {
+    const response = await this.client.get('/users/departments/');
+    return response.data;
+  }
+
+  async getJobRoles() {
+    const response = await this.client.get('/users/job-roles/');
+    return response.data;
+  }
+
+  // Appraisal templates
+  async getTemplates() {
+    const response = await this.client.get('/templates/');
+    return response.data;
+  }
+
+  async getTemplate(id: number) {
+    const response = await this.client.get(`/templates/${id}/`);
+    return response.data;
+  }
+
+  // Appraisals
+  async getAppraisals(params?: Record<string, any>) {
+    const response = await this.client.get('/appraisals/', { params });
+    return response.data;
+  }
+
+  async getAppraisal(id: number) {
+    const response = await this.client.get(`/appraisals/${id}/`);
+    return response.data;
+  }
+
+  async createAppraisal(data: any) {
+    const response = await this.client.post('/appraisals/', data);
+    return response.data;
+  }
+
+  async updateAppraisal(id: number, data: any) {
+    const response = await this.client.put(`/appraisals/${id}/`, data);
+    return response.data;
+  }
+
+  async submitAppraisal(id: number) {
+    const response = await this.client.post(`/appraisals/${id}/submit/`);
+    return response.data;
+  }
+
+  async returnAppraisal(id: number, comment: string) {
+    const response = await this.client.post(`/appraisals/${id}/return/`, { comment });
+    return response.data;
+  }
+
+  async finalizeAppraisal(id: number) {
+    const response = await this.client.post(`/appraisals/${id}/finalize/`);
+    return response.data;
+  }
+
+  // Ratings
+  async getRatings(appraisalId: number) {
+    const response = await this.client.get(`/appraisals/${appraisalId}/ratings/`);
+    return response.data;
+  }
+
+  async updateRating(ratingId: number, data: any) {
+    const response = await this.client.put(`/appraisals/ratings/${ratingId}/`, data);
+    return response.data;
+  }
+
+  async bulkUpdateRatings(appraisalId: number, data: any) {
+    const response = await this.client.put(`/appraisals/${appraisalId}/ratings/bulk/`, data);
+    return response.data;
+  }
+
+  // Comments
+  async getComments(appraisalId: number) {
+    const response = await this.client.get(`/appraisals/${appraisalId}/comments/`);
+    return response.data;
+  }
+
+  async addComment(appraisalId: number, content: string) {
+    const response = await this.client.post(`/appraisals/${appraisalId}/comments/`, { content });
+    return response.data;
+  }
+
+  // Dashboard
+  async getDashboardStats() {
+    const response = await this.client.get('/appraisals/dashboard_stats/');
+    return response.data;
+  }
+
+  async getSupervisorWorkload() {
+    const response = await this.client.get('/appraisals/supervisor_workload/');
+    return response.data;
+  }
+
+  // Results
+  async getAppraisalResult(appraisalId: number) {
+    const response = await this.client.get(`/appraisals/${appraisalId}/result/`);
+    return response.data;
+  }
+}
+
+export const api = new ApiClient();
