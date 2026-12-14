@@ -69,12 +69,12 @@ export default function DirectorDashboard() {
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-slate-600">Total Appraisals</p>
-              <p className="text-3xl font-bold text-slate-900 mt-2">{stats?.total_appraisals || 0}</p>
+              <p className="text-sm font-medium text-slate-600">Total Employees</p>
+              <p className="text-3xl font-bold text-slate-900 mt-2">{stats?.total_employees || 0}</p>
             </div>
             <div className="p-3 bg-blue-100 rounded-full">
               <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
           </div>
@@ -83,12 +83,12 @@ export default function DirectorDashboard() {
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-slate-600">Completed</p>
-              <p className="text-3xl font-bold text-green-600 mt-2">{stats?.completed_appraisals || 0}</p>
+              <p className="text-sm font-medium text-slate-600">Self Assessments</p>
+              <p className="text-3xl font-bold text-blue-600 mt-2">{stats?.self_assessments_submitted || 0}</p>
             </div>
-            <div className="p-3 bg-green-100 rounded-full">
-              <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            <div className="p-3 bg-blue-100 rounded-full">
+              <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
           </div>
@@ -97,8 +97,8 @@ export default function DirectorDashboard() {
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-slate-600">Pending</p>
-              <p className="text-3xl font-bold text-yellow-600 mt-2">{stats?.pending_appraisals || 0}</p>
+              <p className="text-sm font-medium text-slate-600">Pending Approval</p>
+              <p className="text-3xl font-bold text-yellow-600 mt-2">{stats?.pending_approval || 0}</p>
             </div>
             <div className="p-3 bg-yellow-100 rounded-full">
               <svg className="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,53 +111,60 @@ export default function DirectorDashboard() {
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-slate-600">Average Score</p>
-              <p className="text-3xl font-bold text-slate-900 mt-2">
-                {stats?.average_score ? stats.average_score.toFixed(1) : '0.0'}
-              </p>
+              <p className="text-sm font-medium text-slate-600">Finalized</p>
+              <p className="text-3xl font-bold text-green-600 mt-2">{stats?.finalized || 0}</p>
             </div>
-            <div className="p-3 bg-purple-100 rounded-full">
-              <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            <div className="p-3 bg-green-100 rounded-full">
+              <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {/* Department Breakdown */}
+      {/* Additional Stats Row */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
-          <h2 className="text-lg font-semibold text-slate-900 mb-4">Department Breakdown</h2>
-          {stats?.department_breakdown && Object.keys(stats.department_breakdown).length > 0 ? (
-            <div className="space-y-3">
-              {Object.entries(stats.department_breakdown).map(([dept, count]) => (
-                <div key={dept} className="flex items-center justify-between">
-                  <span className="text-sm text-slate-600">{dept}</span>
-                  <span className="text-sm font-medium text-slate-900">{count}</span>
-                </div>
-              ))}
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-slate-600">Supervisor Reviews in Progress</p>
+              <p className="text-2xl font-bold text-purple-600 mt-2">{stats?.supervisor_assessments_in_progress || 0}</p>
             </div>
-          ) : (
-            <p className="text-sm text-slate-500">No data available</p>
-          )}
+            <div className="p-3 bg-purple-100 rounded-full">
+              <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+            </div>
+          </div>
         </div>
 
-        {/* Grade Distribution */}
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
-          <h2 className="text-lg font-semibold text-slate-900 mb-4">Grade Distribution</h2>
-          {stats?.grade_distribution && Object.keys(stats.grade_distribution).length > 0 ? (
-            <div className="space-y-3">
-              {Object.entries(stats.grade_distribution).map(([grade, count]) => (
-                <div key={grade} className="flex items-center justify-between">
-                  <span className="text-sm text-slate-600">{grade}</span>
-                  <span className="text-sm font-medium text-slate-900">{count}</span>
-                </div>
-              ))}
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-slate-600">Returned for Revision</p>
+              <p className="text-2xl font-bold text-orange-600 mt-2">{stats?.returned || 0}</p>
             </div>
-          ) : (
-            <p className="text-sm text-slate-500">No data available</p>
-          )}
+            <div className="p-3 bg-orange-100 rounded-full">
+              <svg className="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-slate-600">Overdue</p>
+              <p className="text-2xl font-bold text-red-600 mt-2">{stats?.overdue || 0}</p>
+            </div>
+            <div className="p-3 bg-red-100 rounded-full">
+              <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -173,30 +180,42 @@ export default function DirectorDashboard() {
                     Supervisor
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    Total Employees
+                    Total Assigned
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    Pending Reviews
+                    Completed
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    Completed Reviews
+                    In Progress
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
+                    Pending
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
+                    Overdue
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {workload.map((item) => (
-                  <tr key={item.supervisor.id}>
+                  <tr key={item.supervisor_id}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {item.supervisor.first_name} {item.supervisor.last_name}
+                      {item.supervisor_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {item.total_employees}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-yellow-600 font-medium">
-                      {item.pending_reviews}
+                      {item.total_assigned}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-medium">
-                      {item.completed_reviews}
+                      {item.completed}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-purple-600 font-medium">
+                      {item.in_progress}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-yellow-600 font-medium">
+                      {item.pending}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-medium">
+                      {item.overdue}
                     </td>
                   </tr>
                 ))}
@@ -226,9 +245,6 @@ export default function DirectorDashboard() {
                     Status
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    Score
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     Updated
                   </th>
                 </tr>
@@ -237,25 +253,24 @@ export default function DirectorDashboard() {
                 {recentAppraisals.map((appraisal) => (
                   <tr key={appraisal.id}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {appraisal.employee.first_name} {appraisal.employee.last_name}
+                      {appraisal.employee_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
-                      {appraisal.template.name}
+                      {appraisal.template_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                        appraisal.status === 'completed' ? 'bg-green-100 text-green-800' :
-                        appraisal.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                        appraisal.status === 'FINALIZED' ? 'bg-green-100 text-green-800' :
+                        appraisal.status === 'PENDING_APPROVAL' ? 'bg-yellow-100 text-yellow-800' :
+                        appraisal.status === 'SELF_SUBMITTED' ? 'bg-blue-100 text-blue-800' :
+                        appraisal.status === 'RETURNED' ? 'bg-orange-100 text-orange-800' :
                         'bg-slate-100 text-slate-800'
                       }`}>
-                        {appraisal.status}
+                        {appraisal.status.replace(/_/g, ' ')}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {appraisal.final_score ? appraisal.final_score.toFixed(1) : '-'}
-                    </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
-                      {new Date(appraisal.updated_at).toLocaleDateString()}
+                      {appraisal.updated_at ? new Date(appraisal.updated_at).toLocaleDateString() : '-'}
                     </td>
                   </tr>
                 ))}

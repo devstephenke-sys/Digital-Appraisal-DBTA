@@ -25,10 +25,10 @@ export default function EmployeeDashboard() {
   const loadAppraisals = async () => {
     try {
       setIsLoading(true);
-      const data = await api.getAppraisals({ employee: user?.id });
+      const data = await api.getAppraisals();
       setAppraisals(data.results || data);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to load appraisals');
+      setError(err.response?.data?.detail || 'Failed to load appraisals');
     } finally {
       setIsLoading(false);
     }
@@ -36,21 +36,30 @@ export default function EmployeeDashboard() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'draft':
-        return 'bg-slate-100 text-slate-800';
-      case 'submitted':
+      case 'SELF_SUBMITTED':
         return 'bg-blue-100 text-blue-800';
-      case 'supervisor_review':
+      case 'PENDING_APPROVAL':
         return 'bg-yellow-100 text-yellow-800';
-      case 'director_review':
-        return 'bg-purple-100 text-purple-800';
-      case 'completed':
+      case 'FINALIZED':
         return 'bg-green-100 text-green-800';
-      case 'returned':
-        return 'bg-red-100 text-red-800';
+      case 'RETURNED':
+        return 'bg-orange-100 text-orange-800';
       default:
         return 'bg-slate-100 text-slate-800';
     }
+  };
+
+  const getActionButton = (appraisal: Appraisal) => {
+    if (appraisal.status === 'FINALIZED') {
+      return <span className="text-slate-500">View Results</span>;
+    }
+    if (appraisal.status === 'RETURNED') {
+      return <span className="text-orange-600 font-medium">Revise</span>;
+    }
+    if (appraisal.status === 'SELF_SUBMITTED') {
+      return <span className="text-slate-500">Submitted</span>;
+    }
+    return <span className="text-blue-900 font-medium">Continue</span>;
   };
 
   if (isLoading) {
@@ -73,27 +82,13 @@ export default function EmployeeDashboard() {
     );
   }
 
+  const completedCount = appraisals.filter((a) => a.status === 'FINALIZED').length;
+  const inProgressCount = appraisals.filter((a) => a.status !== 'FINALIZED').length;
+
   return (
     <DashboardLayout title="Employee Dashboard">
-      {/* Quick Actions */}
+      {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <Link
-          href="/employee/appraisals/new"
-          className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow"
-        >
-          <div className="flex items-center space-x-4">
-            <div className="p-3 bg-blue-100 rounded-full">
-              <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-900">Start New Appraisal</h3>
-              <p className="text-sm text-slate-600">Begin a self-assessment</p>
-            </div>
-          </div>
-        </Link>
-
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
           <div className="flex items-center space-x-4">
             <div className="p-3 bg-green-100 rounded-full">
@@ -103,9 +98,7 @@ export default function EmployeeDashboard() {
             </div>
             <div>
               <h3 className="font-semibold text-slate-900">Completed</h3>
-              <p className="text-sm text-slate-600">
-                {appraisals.filter((a) => a.status === 'completed').length} appraisals
-              </p>
+              <p className="text-2xl font-bold text-green-600">{completedCount}</p>
             </div>
           </div>
         </div>
@@ -119,9 +112,21 @@ export default function EmployeeDashboard() {
             </div>
             <div>
               <h3 className="font-semibold text-slate-900">In Progress</h3>
-              <p className="text-sm text-slate-600">
-                {appraisals.filter((a) => a.status !== 'completed').length} appraisals
-              </p>
+              <p className="text-2xl font-bold text-yellow-600">{inProgressCount}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
+          <div className="flex items-center space-x-4">
+            <div className="p-3 bg-blue-100 rounded-full">
+              <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900">Total</h3>
+              <p className="text-2xl font-bold text-slate-900">{appraisals.length}</p>
             </div>
           </div>
         </div>
@@ -139,13 +144,13 @@ export default function EmployeeDashboard() {
                     Template
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    Period
+                    Cycle
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     Status
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    Score
+                    Updated
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     Actions
@@ -156,27 +161,21 @@ export default function EmployeeDashboard() {
                 {appraisals.map((appraisal) => (
                   <tr key={appraisal.id}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {appraisal.template.name}
+                      {appraisal.template_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
-                      {new Date(appraisal.period_start).toLocaleDateString()} -{' '}
-                      {new Date(appraisal.period_end).toLocaleDateString()}
+                      {appraisal.cycle_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(appraisal.status)}`}>
-                        {appraisal.status.replace('_', ' ')}
+                        {appraisal.status.replace(/_/g, ' ')}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {appraisal.final_score ? appraisal.final_score.toFixed(1) : '-'}
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                      {appraisal.updated_at ? new Date(appraisal.updated_at).toLocaleDateString() : '-'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
-                      <Link
-                        href={`/employee/appraisals/${appraisal.id}`}
-                        className="text-blue-900 hover:text-blue-700 font-medium"
-                      >
-                        {appraisal.status === 'draft' ? 'Continue' : 'View'}
-                      </Link>
+                      {getActionButton(appraisal)}
                     </td>
                   </tr>
                 ))}
@@ -186,12 +185,7 @@ export default function EmployeeDashboard() {
         ) : (
           <div className="text-center py-8">
             <p className="text-slate-500 mb-4">No appraisals found</p>
-            <Link
-              href="/employee/appraisals/new"
-              className="inline-block bg-blue-900 text-white px-4 py-2 rounded-md hover:bg-blue-800 transition-colors"
-            >
-              Start Your First Appraisal
-            </Link>
+            <p className="text-sm text-slate-400">Contact your supervisor to get started</p>
           </div>
         )}
       </div>

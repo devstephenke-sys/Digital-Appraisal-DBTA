@@ -25,10 +25,10 @@ export default function SupervisorDashboard() {
   const loadAppraisals = async () => {
     try {
       setIsLoading(true);
-      const data = await api.getAppraisals({ supervisor: user?.id });
+      const data = await api.getAppraisals();
       setAppraisals(data.results || data);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to load appraisals');
+      setError(err.response?.data?.detail || 'Failed to load appraisals');
     } finally {
       setIsLoading(false);
     }
@@ -36,18 +36,14 @@ export default function SupervisorDashboard() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'draft':
-        return 'bg-slate-100 text-slate-800';
-      case 'submitted':
+      case 'SELF_SUBMITTED':
         return 'bg-blue-100 text-blue-800';
-      case 'supervisor_review':
+      case 'PENDING_APPROVAL':
         return 'bg-yellow-100 text-yellow-800';
-      case 'director_review':
-        return 'bg-purple-100 text-purple-800';
-      case 'completed':
+      case 'FINALIZED':
         return 'bg-green-100 text-green-800';
-      case 'returned':
-        return 'bg-red-100 text-red-800';
+      case 'RETURNED':
+        return 'bg-orange-100 text-orange-800';
       default:
         return 'bg-slate-100 text-slate-800';
     }
@@ -73,8 +69,8 @@ export default function SupervisorDashboard() {
     );
   }
 
-  const pendingReviews = appraisals.filter((a) => a.status === 'submitted' || a.status === 'supervisor_review');
-  const completedReviews = appraisals.filter((a) => a.status === 'completed' || a.status === 'director_review');
+  const pendingReviews = appraisals.filter((a) => a.status === 'SELF_SUBMITTED');
+  const completedReviews = appraisals.filter((a) => a.status === 'FINALIZED' || a.status === 'PENDING_APPROVAL');
 
   return (
     <DashboardLayout title="Supervisor Dashboard">
@@ -141,7 +137,7 @@ export default function SupervisorDashboard() {
                     Status
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    Employee Score
+                    Submitted
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     Actions
@@ -152,18 +148,18 @@ export default function SupervisorDashboard() {
                 {pendingReviews.map((appraisal) => (
                   <tr key={appraisal.id}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {appraisal.employee.first_name} {appraisal.employee.last_name}
+                      {appraisal.employee_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
-                      {appraisal.template.name}
+                      {appraisal.template_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(appraisal.status)}`}>
-                        {appraisal.status.replace('_', ' ')}
+                        {appraisal.status.replace(/_/g, ' ')}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {appraisal.employee_score ? appraisal.employee_score.toFixed(1) : '-'}
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                      {appraisal.self_submitted_at ? new Date(appraisal.self_submitted_at).toLocaleDateString() : '-'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                       <Link
@@ -199,7 +195,7 @@ export default function SupervisorDashboard() {
                     Status
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    Final Score
+                    Updated
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     Actions
@@ -210,18 +206,18 @@ export default function SupervisorDashboard() {
                 {appraisals.map((appraisal) => (
                   <tr key={appraisal.id}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {appraisal.employee.first_name} {appraisal.employee.last_name}
+                      {appraisal.employee_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
-                      {appraisal.template.name}
+                      {appraisal.template_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(appraisal.status)}`}>
-                        {appraisal.status.replace('_', ' ')}
+                        {appraisal.status.replace(/_/g, ' ')}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
-                      {appraisal.final_score ? appraisal.final_score.toFixed(1) : '-'}
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                      {appraisal.updated_at ? new Date(appraisal.updated_at).toLocaleDateString() : '-'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                       <Link

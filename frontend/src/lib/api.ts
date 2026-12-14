@@ -114,12 +114,17 @@ class ApiClient {
   }
 
   async submitAppraisal(id: number) {
-    const response = await this.client.post(`/appraisals/${id}/submit/`);
+    const response = await this.client.post(`/appraisals/${id}/submit_self_assessment/`);
     return response.data;
   }
 
-  async returnAppraisal(id: number, comment: string) {
-    const response = await this.client.post(`/appraisals/${id}/return/`, { comment });
+  async submitSupervisorAssessment(id: number) {
+    const response = await this.client.post(`/appraisals/${id}/submit_supervisor_assessment/`);
+    return response.data;
+  }
+
+  async returnAppraisal(id: number, reason: string) {
+    const response = await this.client.post(`/appraisals/${id}/return_for_revision/`, { reason });
     return response.data;
   }
 

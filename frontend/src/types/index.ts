@@ -26,17 +26,23 @@ export interface JobRole {
 // Appraisal Types
 export interface Appraisal {
   id: number;
-  employee: User;
-  supervisor: User;
-  template: AppraisalTemplate;
-  status: 'draft' | 'submitted' | 'supervisor_review' | 'director_review' | 'completed' | 'returned';
-  period_start: string;
-  period_end: string;
+  employee: number;
+  employee_name: string;
+  supervisor: number;
+  supervisor_name: string;
+  cycle: number;
+  cycle_name: string;
+  template_version: number;
+  template_name: string;
+  status: string;
+  status_history: any[];
+  self_submitted_at?: string;
+  supervisor_submitted_at?: string;
+  approved_at?: string;
+  finalized_at?: string;
+  reopened_at?: string;
   created_at: string;
   updated_at: string;
-  employee_score?: number;
-  supervisor_score?: number;
-  final_score?: number;
 }
 
 export interface AppraisalTemplate {
@@ -99,19 +105,23 @@ export interface Comment {
 
 // Dashboard Types
 export interface DashboardStats {
-  total_appraisals: number;
-  completed_appraisals: number;
-  pending_appraisals: number;
-  average_score: number;
-  department_breakdown: Record<string, number>;
-  grade_distribution: Record<string, number>;
+  total_employees: number;
+  self_assessments_submitted: number;
+  supervisor_assessments_in_progress: number;
+  pending_approval: number;
+  finalized: number;
+  overdue: number;
+  returned: number;
 }
 
 export interface SupervisorWorkload {
-  supervisor: User;
-  pending_reviews: number;
-  completed_reviews: number;
-  total_employees: number;
+  supervisor_id: number;
+  supervisor_name: string;
+  total_assigned: number;
+  completed: number;
+  in_progress: number;
+  pending: number;
+  overdue: number;
 }
 
 // API Response Types
