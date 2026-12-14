@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { DashboardStats, SupervisorWorkload, Appraisal } from '@/types';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
+import Link from 'next/link';
 import { useAppStore } from '@/lib/store';
 
 export default function DirectorDashboard() {
@@ -64,6 +65,15 @@ export default function DirectorDashboard() {
 
   return (
     <DashboardLayout title="Director Dashboard">
+      <div className="mb-6 flex justify-end">
+        <Link
+          href="/director/supervisor-evaluations"
+          className="bg-purple-900 text-white px-4 py-2 rounded-md hover:bg-purple-800"
+        >
+          Section D: Supervisor Evaluations
+        </Link>
+      </div>
+
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">

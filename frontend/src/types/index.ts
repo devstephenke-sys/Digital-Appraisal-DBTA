@@ -156,3 +156,31 @@ export interface SupervisorReviewForm {
   }>;
   overall_comment?: string;
 }
+
+// Section D: Supervisor Evaluation Types
+export interface SupervisorEvaluation {
+  id: number;
+  evaluator: number;
+  evaluator_name: string;
+  supervisor: number;
+  supervisor_name: string;
+  cycle: number;
+  cycle_name: string;
+  status: string;
+  submitted_at?: string;
+  is_anonymous: boolean;
+  created_at: string;
+  updated_at: string;
+  ratings: SupervisorEvaluationRating[];
+}
+
+export interface SupervisorEvaluationRating {
+  id: number;
+  evaluation: number;
+  assessment_area: string;
+  weight: number;
+  rating?: number;
+  weighted_score?: number;
+  comment: string;
+  created_at: string;
+}

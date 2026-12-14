@@ -176,6 +176,32 @@ class ApiClient {
     const response = await this.client.get(`/appraisals/${appraisalId}/result/`);
     return response.data;
   }
+
+  // Section D: Supervisor Evaluations
+  async getSupervisorEvaluations(params?: Record<string, any>) {
+    const response = await this.client.get('/appraisals/supervisor-evaluations/', { params });
+    return response.data;
+  }
+
+  async getSupervisorEvaluation(id: number) {
+    const response = await this.client.get(`/appraisals/supervisor-evaluations/${id}/`);
+    return response.data;
+  }
+
+  async createSupervisorEvaluation(data: any) {
+    const response = await this.client.post('/appraisals/supervisor-evaluations/', data);
+    return response.data;
+  }
+
+  async updateSupervisorEvaluation(id: number, data: any) {
+    const response = await this.client.put(`/appraisals/supervisor-evaluations/${id}/`, data);
+    return response.data;
+  }
+
+  async submitSupervisorEvaluation(id: number) {
+    const response = await this.client.post(`/appraisals/supervisor-evaluations/${id}/submit/`);
+    return response.data;
+  }
 }
 
 export const api = new ApiClient();
