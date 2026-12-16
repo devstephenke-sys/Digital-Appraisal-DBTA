@@ -71,13 +71,68 @@ class ApiClient {
     return response.data;
   }
 
+  async getProfiles() {
+    const response = await this.client.get('/users/profiles/');
+    return response.data;
+  }
+
+  async getProfile(id: number) {
+    const response = await this.client.get(`/users/profiles/${id}/`);
+    return response.data;
+  }
+
+  async createProfile(data: any) {
+    const response = await this.client.post('/users/profiles/', data);
+    return response.data;
+  }
+
+  async updateProfile(id: number, data: any) {
+    const response = await this.client.put(`/users/profiles/${id}/`, data);
+    return response.data;
+  }
+
+  async deleteProfile(id: number) {
+    const response = await this.client.delete(`/users/profiles/${id}/`);
+    return response.data;
+  }
+
   async getDepartments() {
     const response = await this.client.get('/users/departments/');
     return response.data;
   }
 
+  async createDepartment(data: any) {
+    const response = await this.client.post('/users/departments/', data);
+    return response.data;
+  }
+
+  async updateDepartment(id: number, data: any) {
+    const response = await this.client.put(`/users/departments/${id}/`, data);
+    return response.data;
+  }
+
+  async deleteDepartment(id: number) {
+    const response = await this.client.delete(`/users/departments/${id}/`);
+    return response.data;
+  }
+
   async getJobRoles() {
     const response = await this.client.get('/users/job-roles/');
+    return response.data;
+  }
+
+  async createJobRole(data: any) {
+    const response = await this.client.post('/users/job-roles/', data);
+    return response.data;
+  }
+
+  async updateJobRole(id: number, data: any) {
+    const response = await this.client.put(`/users/job-roles/${id}/`, data);
+    return response.data;
+  }
+
+  async deleteJobRole(id: number) {
+    const response = await this.client.delete(`/users/job-roles/${id}/`);
     return response.data;
   }
 

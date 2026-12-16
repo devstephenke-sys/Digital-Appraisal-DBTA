@@ -37,10 +37,28 @@ export default function DirectorDashboard() {
       setWorkload(workloadData);
       setRecentAppraisals(apraisalsData.results || appraisalsData);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to load dashboard data');
+      setError(err.response?.data?.detail || 'Failed to load dashboard data');
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const exportToCSV = (data: any[], filename: string) => {
+    if (!data.length) return;
+
+    const headers = Object.keys(data[0]);
+    const csvContent = [
+      headers.join(','),
+      ...data.map((row) => headers.map((header) => JSON.stringify(row[header] ?? '')).join(',')),
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    window.URL.revokeObjectURL(url);
   };
 
   if (isLoading) {
@@ -65,13 +83,39 @@ export default function DirectorDashboard() {
 
   return (
     <DashboardLayout title="Director Dashboard">
-      <div className="mb-6 flex justify-end">
-        <Link
-          href="/director/supervisor-evaluations"
-          className="bg-purple-900 text-white px-4 py-2 rounded-md hover:bg-purple-800"
+      <div className="mb-6 flex justify-between items-center">
+        <button
+          onClick={() => exportToCSV([stats], 'dashboard-stats.csv')}
+          className="bg-green-700 text-white px-4 py-2 rounded-md hover:bg-green-600"
         >
-          Section D: Supervisor Evaluations
-        </Link>
+          Export Stats CSV
+        </button>
+        <div className="flex space-x-4">
+          <Link
+            href="/director/users"
+            className="bg-slate-700 text-white px-4 py-2 rounded-md hover:bg-slate-600"
+          >
+            User Management
+          </Link>
+          <Link
+            href="/director/cycles"
+            className="bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-600"
+          >
+            Cycle Management
+          </Link>
+          <Link
+            href="/director/templates"
+            className="bg-teal-700 text-white px-4 py-2 rounded-md hover:bg-teal-600"
+          >
+            Template Management
+          </Link>
+          <Link
+            href="/director/supervisor-evaluations"
+            className="bg-purple-900 text-white px-4 py-2 rounded-md hover:bg-purple-800"
+          >
+            Section D: Supervisor Evaluations
+          </Link>
+        </div>
       </div>
 
       {/* Statistics Cards */}
@@ -180,7 +224,15 @@ export default function DirectorDashboard() {
 
       {/* Supervisor Workload */}
       <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-8">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Supervisor Workload</h2>
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-lg font-semibold text-slate-900">Supervisor Workload</h2>
+          <button
+            onClick={() => exportToCSV(workload, 'supervisor-workload.csv')}
+            className="text-sm text-blue-900 hover:text-blue-700"
+          >
+            Export CSV
+          </button>
+        </div>
         {workload.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200">
