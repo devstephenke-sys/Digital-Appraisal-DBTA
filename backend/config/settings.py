@@ -179,6 +179,9 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
 CORS_ALLOW_CREDENTIALS = True
 
+# CSRF Settings - Allow frontend origins
+CSRF_TRUSTED_ORIGINS = os.getenv("CSRF_TRUSTED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+
 
 # Media files (for file uploads)
 MEDIA_URL = "/media/"
