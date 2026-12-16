@@ -6,6 +6,9 @@ import { DashboardStats, SupervisorWorkload, Appraisal } from '@/types';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import Link from 'next/link';
 import { useAppStore } from '@/lib/store';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
+import * as XLSX from 'xlsx';
 
 export default function DirectorDashboard() {
   const user = useAppStore((state) => state.user);
@@ -61,6 +64,118 @@ export default function DirectorDashboard() {
     window.URL.revokeObjectURL(url);
   };
 
+  const exportToPDF = () => {
+    const doc = new jsPDF();
+    
+    doc.setFontSize(18);
+    doc.text('DBTA Digital Appraisal System', 14, 20);
+    
+    doc.setFontSize(12);
+    doc.text('Director Dashboard Statistics', 14, 30);
+    
+    doc.setFontSize(10);
+    doc.text(`Generated: ${new Date().toLocaleString()}`, 14, 40);
+    
+    let yPosition = 55;
+    
+    // Statistics
+    doc.setFontSize(12);
+    doc.text('Statistics', 14, yPosition);
+    yPosition += 10;
+    
+    if (stats) {
+      doc.setFontSize(10);
+      doc.text(`Total Employees: ${stats.total_employees}`, 20, yPosition);
+      yPosition += 7;
+      doc.text(`Self Assessments Submitted: ${stats.self_assessments_submitted}`, 20, yPosition);
+      yPosition += 7;
+      doc.text(`Supervisor Assessments In Progress: ${stats.supervisor_assessments_in_progress}`, 20, yPosition);
+      yPosition += 7;
+      doc.text(`Pending Approval: ${stats.pending_approval}`, 20, yPosition);
+      yPosition += 7;
+      doc.text(`Finalized: ${stats.finalized}`, 20, yPosition);
+      yPosition += 7;
+      doc.text(`Returned: ${stats.returned}`, 20, yPosition);
+      yPosition += 7;
+      doc.text(`Overdue: ${stats.overdue}`, 20, yPosition);
+      yPosition += 15;
+    }
+    
+    // Supervisor Workload
+    doc.setFontSize(12);
+    doc.text('Supervisor Workload', 14, yPosition);
+    yPosition += 10;
+    
+    if (workload.length > 0) {
+      const tableData = workload.map(w => [
+        w.supervisor_name,
+        w.total_assigned.toString(),
+        w.completed.toString(),
+        w.in_progress.toString(),
+        w.pending.toString(),
+        w.overdue.toString()
+      ]);
+      
+      autoTable(doc, {
+        head: [['Supervisor', 'Total Assigned', 'Completed', 'In Progress', 'Pending', 'Overdue']],
+        body: tableData,
+        startY: yPosition,
+        theme: 'grid',
+        headStyles: { fillColor: [30, 58, 138], textColor: 255 },
+      });
+    }
+    
+    doc.save('dashboard-statistics.pdf');
+  };
+
+  const exportToExcel = () => {
+    const workbook = XLSX.utils.book_new();
+    
+    // Statistics sheet
+    if (stats) {
+      const statsData = [
+        ['Metric', 'Value'],
+        ['Total Employees', stats.total_employees],
+        ['Self Assessments Submitted', stats.self_assessments_submitted],
+        ['Supervisor Assessments In Progress', stats.supervisor_assessments_in_progress],
+        ['Pending Approval', stats.pending_approval],
+        ['Finalized', stats.finalized],
+        ['Returned', stats.returned],
+        ['Overdue', stats.overdue],
+      ];
+      const statsSheet = XLSX.utils.aoa_to_sheet(statsData);
+      XLSX.utils.book_append_sheet(workbook, statsSheet, 'Statistics');
+    }
+    
+    // Supervisor Workload sheet
+    if (workload.length > 0) {
+      const workloadData = workload.map(w => ({
+        Supervisor: w.supervisor_name,
+        'Total Assigned': w.total_assigned,
+        Completed: w.completed,
+        'In Progress': w.in_progress,
+        Pending: w.pending,
+        Overdue: w.overdue,
+      }));
+      const workloadSheet = XLSX.utils.json_to_sheet(workloadData);
+      XLSX.utils.book_append_sheet(workbook, workloadSheet, 'Supervisor Workload');
+    }
+    
+    // Recent Appraisals sheet
+    if (recentAppraisals.length > 0) {
+      const appraisalsData = recentAppraisals.map(a => ({
+        Employee: a.employee_name,
+        Template: a.template_name,
+        Status: a.status,
+        'Updated At': a.updated_at,
+      }));
+      const appraisalsSheet = XLSX.utils.json_to_sheet(appraisalsData);
+      XLSX.utils.book_append_sheet(workbook, appraisalsSheet, 'Recent Appraisals');
+    }
+    
+    XLSX.writeFile(workbook, 'dashboard-data.xlsx');
+  };
+
   if (isLoading) {
     return (
       <DashboardLayout title="Director Dashboard">
@@ -84,12 +199,26 @@ export default function DirectorDashboard() {
   return (
     <DashboardLayout title="Director Dashboard">
       <div className="mb-6 flex justify-between items-center">
-        <button
-          onClick={() => exportToCSV([stats], 'dashboard-stats.csv')}
-          className="bg-green-700 text-white px-4 py-2 rounded-md hover:bg-green-600"
-        >
-          Export Stats CSV
-        </button>
+        <div className="flex space-x-2">
+          <button
+            onClick={exportToPDF}
+            className="bg-red-700 text-white px-4 py-2 rounded-md hover:bg-red-600"
+          >
+            Export PDF
+          </button>
+          <button
+            onClick={exportToExcel}
+            className="bg-green-700 text-white px-4 py-2 rounded-md hover:bg-green-600"
+          >
+            Export Excel
+          </button>
+          <button
+            onClick={() => exportToCSV([stats], 'dashboard-stats.csv')}
+            className="bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-600"
+          >
+            Export CSV
+          </button>
+        </div>
         <div className="flex space-x-4">
           <Link
             href="/director/users"
@@ -224,15 +353,7 @@ export default function DirectorDashboard() {
 
       {/* Supervisor Workload */}
       <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-8">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold text-slate-900">Supervisor Workload</h2>
-          <button
-            onClick={() => exportToCSV(workload, 'supervisor-workload.csv')}
-            className="text-sm text-blue-900 hover:text-blue-700"
-          >
-            Export CSV
-          </button>
-        </div>
+        <h2 className="text-lg font-semibold text-slate-900 mb-4">Supervisor Workload</h2>
         {workload.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200">
