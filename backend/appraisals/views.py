@@ -3,6 +3,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.db import transaction
 from django.utils import timezone
+from django.contrib.auth.models import User
 from .models import (
     AppraisalCycle, Appraisal, EmployeeRating, SupervisorRating,
     SectionResult, FinalScore, Comment, SupervisorEvaluation, SupervisorEvaluationRating
@@ -294,7 +295,7 @@ class AppraisalViewSet(viewsets.ModelViewSet):
             'overdue': queryset.filter(
                 status__in=['NOT_STARTED', 'DRAFT'],
                 cycle__self_assessment_deadline__lt=timezone.now().date()
-            ).count() if active_cycle.self_assessment_deadline else 0,
+            ).count(),
             'returned': queryset.filter(status='RETURNED').count()
         }
         
@@ -327,7 +328,7 @@ class AppraisalViewSet(viewsets.ModelViewSet):
             
             workload = {
                 'supervisor_id': supervisor.id,
-                'supervisor_name': supervisor.get_full_name(),
+                'supervisor_name': supervisor.get_full_name() or supervisor.username,
                 'total_assigned': appraisals.count(),
                 'completed': appraisals.filter(status='FINALIZED').count(),
                 'in_progress': appraisals.filter(status='SUPERVISOR_IN_PROGRESS').count(),
@@ -335,7 +336,7 @@ class AppraisalViewSet(viewsets.ModelViewSet):
                 'overdue': appraisals.filter(
                     status__in=['NOT_STARTED', 'DRAFT'],
                     cycle__self_assessment_deadline__lt=timezone.now().date()
-                ).count() if active_cycle.self_assessment_deadline else 0
+                ).count()
             }
             workload_data.append(workload)
         
