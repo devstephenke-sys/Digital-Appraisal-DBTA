@@ -294,7 +294,7 @@ class AppraisalViewSet(viewsets.ModelViewSet):
             'overdue': queryset.filter(
                 status__in=['NOT_STARTED', 'DRAFT'],
                 cycle__self_assessment_deadline__lt=timezone.now().date()
-            ).count(),
+            ).count() if active_cycle.self_assessment_deadline else 0,
             'returned': queryset.filter(status='RETURNED').count()
         }
         
@@ -335,7 +335,7 @@ class AppraisalViewSet(viewsets.ModelViewSet):
                 'overdue': appraisals.filter(
                     status__in=['NOT_STARTED', 'DRAFT'],
                     cycle__self_assessment_deadline__lt=timezone.now().date()
-                ).count()
+                ).count() if active_cycle.self_assessment_deadline else 0
             }
             workload_data.append(workload)
         

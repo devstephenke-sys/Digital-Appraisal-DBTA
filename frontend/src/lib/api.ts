@@ -2,6 +2,33 @@ import axios, { AxiosError, AxiosInstance } from 'axios';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
+// Helper function to get CSRF token from cookies
+const getCSRFToken = (): string | null => {
+  if (typeof document === 'undefined') return null;
+  
+  const cookies = document.cookie.split(';');
+  for (const cookie of cookies) {
+    const [name, value] = cookie.trim().split('=');
+    if (name === 'csrftoken') {
+      return decodeURIComponent(value);
+    }
+  }
+  return null;
+};
+
+// Fetch CSRF token from Django
+const fetchCSRFToken = async (): Promise<void> => {
+  if (typeof document === 'undefined') return;
+  
+  try {
+    await axios.get('http://localhost:8000/api/', {
+      withCredentials: true,
+    });
+  } catch (error) {
+    console.error('Failed to fetch CSRF token:', error);
+  }
+};
+
 class ApiClient {
   private client: AxiosInstance;
 
@@ -13,6 +40,25 @@ class ApiClient {
       },
       withCredentials: true, // Important for session-based auth
       timeout: 30000,
+    });
+
+    // Request interceptor to add CSRF token
+    this.client.interceptors.request.use(async (config) => {
+      // For POST, PUT, DELETE, PATCH requests, ensure we have CSRF token
+      if (['post', 'put', 'delete', 'patch'].includes(config.method?.toLowerCase() || '')) {
+        let csrfToken = getCSRFToken();
+        
+        // If no CSRF token, fetch it first
+        if (!csrfToken) {
+          await fetchCSRFToken();
+          csrfToken = getCSRFToken();
+        }
+        
+        if (csrfToken) {
+          config.headers['X-CSRFToken'] = csrfToken;
+        }
+      }
+      return config;
     });
 
     // Response interceptor for error handling
