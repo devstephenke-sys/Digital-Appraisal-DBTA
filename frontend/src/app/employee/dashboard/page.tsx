@@ -14,7 +14,14 @@ export default function EmployeeDashboard() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (user?.role !== 'employee') {
+    if (!user) {
+      window.location.href = '/login';
+      return;
+    }
+
+    // Allow any user who is not director or supervisor (default to employee)
+    const role = user.role?.toLowerCase() || '';
+    if (role === 'director' || role === 'supervisor') {
       window.location.href = '/unauthorized';
       return;
     }

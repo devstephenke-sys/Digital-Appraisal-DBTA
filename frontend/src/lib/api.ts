@@ -93,13 +93,24 @@ class ApiClient {
     const response = await this.client.get('/users/profiles/me/');
     const profile = response.data;
     // Transform backend response to frontend User type
+    // Backend returns job_role_name as a string, or job_role as an object
+    const jobRoleName = profile.job_role_name || profile.job_role?.name || 'employee';
+    
+    // Map job role names to simple role names
+    let role = 'employee';
+    if (jobRoleName.toLowerCase().includes('director')) {
+      role = 'director';
+    } else if (jobRoleName.toLowerCase().includes('supervisor')) {
+      role = 'supervisor';
+    }
+    
     return {
       id: profile.user.id,
       username: profile.user.username,
       email: profile.user.email,
       first_name: profile.user.first_name,
       last_name: profile.user.last_name,
-      role: profile.job_role?.name?.toLowerCase() || 'employee',
+      role: role,
       department: profile.department,
       job_role: profile.job_role,
       is_active: profile.user.is_active,

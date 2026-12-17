@@ -17,7 +17,14 @@ export default function EmployeeAppraisalDetail() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (user?.role !== 'employee') {
+    if (!user) {
+      router.push('/login');
+      return;
+    }
+
+    // Allow any user who is not director or supervisor (default to employee)
+    const role = user.role?.toLowerCase() || '';
+    if (role === 'director' || role === 'supervisor') {
       router.push('/unauthorized');
       return;
     }

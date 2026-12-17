@@ -14,7 +14,14 @@ export default function SupervisorDashboard() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (user?.role !== 'supervisor') {
+    if (!user) {
+      window.location.href = '/login';
+      return;
+    }
+
+    // Allow supervisor role (case-insensitive) or any role containing 'supervisor'
+    const role = user.role?.toLowerCase() || '';
+    if (!role.includes('supervisor')) {
       window.location.href = '/unauthorized';
       return;
     }

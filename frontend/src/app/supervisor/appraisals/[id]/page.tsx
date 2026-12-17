@@ -19,7 +19,14 @@ export default function SupervisorAppraisalDetail() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (user?.role !== 'supervisor') {
+    if (!user) {
+      router.push('/login');
+      return;
+    }
+
+    // Allow supervisor role (case-insensitive)
+    const role = user.role?.toLowerCase() || '';
+    if (role !== 'supervisor') {
       router.push('/unauthorized');
       return;
     }
