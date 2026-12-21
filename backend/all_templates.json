@@ -1,0 +1,1812 @@
+{
+  "assistant_elearning": {
+    "filename": "Assistant E-Learning 2.xlsx",
+    "kpis": [
+      {
+        "area": "LMS user accounts created/managed",
+        "target": "100% accuracy"
+      },
+      {
+        "area": "Course uploads and updates",
+        "target": "According to schedule"
+      },
+      {
+        "area": "LMS support requests resolved",
+        "target": "Within agreed timelines"
+      },
+      {
+        "area": "User orientation sessions supported",
+        "target": "As planned"
+      },
+      {
+        "area": "Digital materials processed",
+        "target": "According to work plan"
+      },
+      {
+        "area": "LMS data records maintained",
+        "target": "Updated quarterly"
+      },
+      {
+        "area": "Webinar support",
+        "target": "All assigned sessions completed"
+      },
+      {
+        "area": "Learner feedback collected",
+        "target": "Regularly"
+      },
+      {
+        "area": "Annual LMS usage data submitted",
+        "target": "Before reporting deadline"
+      }
+    ],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Supports development and updating of online learning modules",
+        "weight": 0.04,
+        "self_rating": 5,
+        "supervisor_rating": 4
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Assists conversion of training materials into digital formats",
+        "weight": 0.04,
+        "self_rating": 4,
+        "supervisor_rating": 5
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Collects and organizes course content from trainers and institutions",
+        "weight": 0.03,
+        "self_rating": 4,
+        "supervisor_rating": 5
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Supports integration of multimedia and interactive learning resources",
+        "weight": 0.03,
+        "self_rating": 5,
+        "supervisor_rating": 5
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Ensures learning materials are properly organized and accessible",
+        "weight": 0.03,
+        "self_rating": 5,
+        "supervisor_rating": 5
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Supports review of content according to e-learning standards",
+        "weight": 0.03,
+        "self_rating": 3,
+        "supervisor_rating": 4
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "LMS operation and digital learning skills",
+        "weight": 0.04,
+        "staff_rating": 4,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Basic instructional design skills",
+        "weight": 0.03,
+        "staff_rating": 3,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Digital content management skills",
+        "weight": 0.03,
+        "staff_rating": 3,
+        "supervisor_score": 3
+      },
+      {
+        "competency": "Technical troubleshooting ability",
+        "weight": 0.02,
+        "staff_rating": 4,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Communication and user support skills",
+        "weight": 0.02,
+        "staff_rating": 3,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Adaptability and learning ability",
+        "weight": 0.01,
+        "staff_rating": 4,
+        "supervisor_score": 4
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": 4
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": 5
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": 5
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": 5
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": 4
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": 5
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": 5
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": 5
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": 4
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": 4
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": 5
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": 5
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": 5
+      }
+    ]
+  },
+  "elearning_officer": {
+    "filename": "Elearning Officer 2.xlsx",
+    "kpis": [
+      {
+        "area": "New courses developed",
+        "target": "Minimum agreed number annually"
+      },
+      {
+        "area": "LMS uptime/performance",
+        "target": "\u226595% availability"
+      },
+      {
+        "area": "User onboarding",
+        "target": "Continuous enrolment growth"
+      },
+      {
+        "area": "Staff/student training",
+        "target": "Quarterly sessions"
+      },
+      {
+        "area": "LMS support response",
+        "target": "Within agreed timeframe"
+      },
+      {
+        "area": "Course completion rate",
+        "target": "\u226580%"
+      },
+      {
+        "area": "Learner satisfaction",
+        "target": "\u226585%"
+      },
+      {
+        "area": "LMS analytics reports",
+        "target": "Quarterly/annual"
+      }
+    ],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Leads the development and implementation of online learning modules",
+        "weight": 0.05,
+        "self_rating": 5,
+        "supervisor_rating": 5
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Converts traditional training materials into engaging digital content",
+        "weight": 0.04,
+        "self_rating": 4,
+        "supervisor_rating": 4
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Collaborates effectively with instructors, SMEs and IT officers",
+        "weight": 0.03,
+        "self_rating": 3,
+        "supervisor_rating": 3
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Ensures content follows instructional design and pedagogical standards",
+        "weight": 0.04,
+        "self_rating": 3,
+        "supervisor_rating": 4
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Integrates multimedia, assessments and learner-centred approaches",
+        "weight": 0.04,
+        "self_rating": 4,
+        "supervisor_rating": 4
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "Instructional design skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "LMS administration skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Digital content creation skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Problem solving and technical support",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Data analysis and reporting skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": 3
+      },
+      {
+        "competency": "Innovation and adaptability",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": 3
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  },
+  "communication_officer": {
+    "filename": "Communication Officer.xlsx",
+    "kpis": [],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Develops quality newsletters, articles, blogs, reports and press materials",
+        "weight": 0.05,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Creates engaging digital and print communication materials",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Ensures content aligns with DBTA mission, Salesian ethos and strategic priorities",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Produces accurate meeting reports, minutes and documentation",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Develops impactful multimedia content (photos, videos, clips)",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "Writing and editing skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Digital communication skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Media relations skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Graphic/content development skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Creativity and innovation",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Strategic communication thinking",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": 4
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  },
+  "driver_logistics": {
+    "filename": "Driver and Logistics.xlsx",
+    "kpis": [],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Drives DBTA vehicles safely and professionally",
+        "weight": 0.08,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Ensures safety of staff, partners, guests and materials transported",
+        "weight": 0.06,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Observes traffic laws and road safety requirements",
+        "weight": 0.05,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Avoids unsafe practices including phone/gadget use while driving",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Maintains vehicle cleanliness and proper condition",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Ensures timely servicing, inspection and maintenance",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "Defensive driving skills",
+        "weight": 0.04,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Basic vehicle maintenance knowledge",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Route planning and navigation skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Record keeping and reporting skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Logistics coordination skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Emergency response skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  },
+  "finance_officer": {
+    "filename": "Finance Officer.xlsx",
+    "kpis": [
+      {
+        "area": "Monthly accounts submission",
+        "target": "By 6th day of following month"
+      },
+      {
+        "area": "Bank reconciliation",
+        "target": "100% completed monthly"
+      },
+      {
+        "area": "Audit findings",
+        "target": "Zero major unresolved findings"
+      },
+      {
+        "area": "Donor reports",
+        "target": "100% submitted on time"
+      },
+      {
+        "area": "Statutory returns",
+        "target": "100% compliance"
+      },
+      {
+        "area": "Cash retirement",
+        "target": "Within 5 working days"
+      },
+      {
+        "area": "Budget variance monitoring",
+        "target": "Monthly"
+      },
+      {
+        "area": "Asset register update",
+        "target": "Quarterly"
+      }
+    ],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Maintains accurate and updated financial records",
+        "weight": 0.05,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Prepares monthly, quarterly and annual financial reports on time",
+        "weight": 0.05,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Ensures transactions are properly recorded in DBAMS/accounting systems",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Performs accurate bank, ledger and account reconciliations",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Maintains complete supporting documents (invoices, receipts, approvals)",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "Accounting knowledge and application",
+        "weight": 0.04,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Financial reporting skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Budget management skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Donor compliance knowledge",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Accounting software/DBAMS proficiency",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Data analysis and financial interpretation",
+        "weight": 0.01,
+        "staff_rating": null,
+        "supervisor_score": null
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  },
+  "it_support": {
+    "filename": "IT SUPPORT OFFICER.xlsx",
+    "kpis": [
+      {
+        "area": "Monthly accounts submission",
+        "target": "By 6th day of following month"
+      },
+      {
+        "area": "Bank reconciliation",
+        "target": "100% completed monthly"
+      },
+      {
+        "area": "Audit findings",
+        "target": "Zero major unresolved findings"
+      },
+      {
+        "area": "Donor reports",
+        "target": "100% submitted on time"
+      },
+      {
+        "area": "Statutory returns",
+        "target": "100% compliance"
+      },
+      {
+        "area": "Cash retirement",
+        "target": "Within 5 working days"
+      },
+      {
+        "area": "Budget variance monitoring",
+        "target": "Monthly"
+      },
+      {
+        "area": "Asset register update",
+        "target": "Quarterly"
+      }
+    ],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Provides timely first-level IT support to staff and management",
+        "weight": 0.05,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Diagnoses and resolves hardware/software/network problems effectively",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Maintains availability of computers, printers and shared resources",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Supports email systems, user accounts and access management",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Responds to IT requests within agreed timelines",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Maintains records of IT incidents and resolutions",
+        "weight": 0.02,
+        "self_rating": null,
+        "supervisor_rating": null
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "Computer hardware/software troubleshooting",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Network administration skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Cybersecurity knowledge",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Database and system administration",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Digital communication tools proficiency",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Problem solving and innovation",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  },
+  "monitoring_officer": {
+    "filename": "MONITORING OFFICER.xlsx",
+    "kpis": [
+      {
+        "area": "M&E frameworks developed/reviewed",
+        "target": "100% of active projects"
+      },
+      {
+        "area": "Project indicators tracked",
+        "target": "100% compliance"
+      },
+      {
+        "area": "Data collection completed",
+        "target": "According to M&E plan"
+      },
+      {
+        "area": "Data quality checks conducted",
+        "target": "Quarterly"
+      },
+      {
+        "area": "Monitoring visits completed",
+        "target": "As per project plan"
+      },
+      {
+        "area": "M&E reports submitted",
+        "target": "100% on time"
+      },
+      {
+        "area": "Lessons learned documented",
+        "target": "Quarterly"
+      },
+      {
+        "area": "Staff/partners trained on M&E",
+        "target": "Minimum agreed sessions"
+      }
+    ],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Develops and updates M&E frameworks for DBTA projects",
+        "weight": 0.05,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Establishes indicators, baselines, targets and measurement approaches",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Develops M&E plans, tools and data collection methodologies",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Aligns M&E systems with donor requirements and DBTA strategy",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Supports project teams in integrating M&E into planning processes",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "M&E methodology and framework development",
+        "weight": 0.04,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Data analysis and interpretation",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Report writing and documentation",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Digital data management tools proficiency",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Research and evaluation skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Analytical thinking and problem solving",
+        "weight": 0.01,
+        "staff_rating": null,
+        "supervisor_score": null
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  },
+  "office_assistant": {
+    "filename": "OFFICE ASSISTANT.xlsx",
+    "kpis": [
+      {
+        "area": "Filing accuracy",
+        "target": "100% compliance"
+      },
+      {
+        "area": "Staff leave records updated",
+        "target": "Monthly"
+      },
+      {
+        "area": "Visitor management records",
+        "target": "100% maintained"
+      },
+      {
+        "area": "Meeting minutes prepared",
+        "target": "Within 3 working days"
+      },
+      {
+        "area": "Travel bookings completed",
+        "target": "Before required deadlines"
+      },
+      {
+        "area": "Office supplies stock-outs",
+        "target": "Zero critical stock-outs"
+      },
+      {
+        "area": "Annual inventory report",
+        "target": "Submitted before office retreat"
+      },
+      {
+        "area": "Correspondence handling",
+        "target": "Within agreed timelines"
+      }
+    ],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Maintains accurate electronic and physical filing systems",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Supports preparation of reports, letters and presentations",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Performs data entry accurately and timely",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Maintains staff attendance and leave records accurately",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Organizes employment and internship applications appropriately",
+        "weight": 0.02,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Effectively manages schedules, reminders and deadlines",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "Administrative and organizational skills",
+        "weight": 0.04,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Records management skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Communication and interpersonal skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Computer and office application skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Time management and prioritization",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Problem-solving and initiative",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  },
+  "project_officer": {
+    "filename": "PROJECT OFFICER.xlsx",
+    "kpis": [
+      {
+        "area": "Project activities implemented",
+        "target": "\u226590% according to work plan"
+      },
+      {
+        "area": "Project reports submitted",
+        "target": "100% on time"
+      },
+      {
+        "area": "Partner reports received",
+        "target": "100% compliance"
+      },
+      {
+        "area": "Monitoring visits conducted",
+        "target": "According to project plan"
+      },
+      {
+        "area": "Documentation completeness",
+        "target": "100% project files updated"
+      },
+      {
+        "area": "Budget variance",
+        "target": "Within approved limits"
+      },
+      {
+        "area": "Stakeholder satisfaction",
+        "target": "\u226585%"
+      },
+      {
+        "area": "Lessons learned captured",
+        "target": "Minimum quarterly"
+      }
+    ],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Supports development of project plans, timelines and implementation schedules",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Coordinates project activities according to approved plans",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Organizes project meetings, workshops and stakeholder engagements effectively",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Identifies project risks and supports mitigation strategies",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": null
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Ensures project activities align with DBTA strategy and standards",
+        "weight": 0.02,
+        "self_rating": null,
+        "supervisor_rating": null
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "Project management skills",
+        "weight": 0.04,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Report writing and documentation",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Monitoring and evaluation skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Stakeholder engagement skills",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Problem solving and decision making",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": null
+      },
+      {
+        "competency": "Digital/project management tools proficiency",
+        "weight": 0.01,
+        "staff_rating": null,
+        "supervisor_score": null
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  },
+  "research_officer": {
+    "filename": "RESEARCH OFFICER.xlsx",
+    "kpis": [
+      {
+        "area": "TVET research studies completed",
+        "target": "Minimum agreed studies annually"
+      },
+      {
+        "area": "Labour market/skills gap analyses",
+        "target": "At least annually"
+      },
+      {
+        "area": "DBTA TVET Journal publication",
+        "target": "Annual publication achieved"
+      },
+      {
+        "area": "Research reports produced",
+        "target": "Quarterly reports"
+      },
+      {
+        "area": "Programme improvement recommendations",
+        "target": "Documented and implemented"
+      },
+      {
+        "area": "New modules/programmes developed",
+        "target": "Based on strategic priorities"
+      },
+      {
+        "area": "Partnerships established",
+        "target": "Increased industry/government collaboration"
+      },
+      {
+        "area": "Innovation proposals generated",
+        "target": "Minimum agreed number"
+      }
+    ],
+    "section_a": [
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Conducts research on TVET trends, labour markets and skills gaps",
+        "weight": 0.05,
+        "self_rating": null,
+        "supervisor_rating": 3
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Designs and implements surveys, studies and research activities",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": 4
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Collects, analyses and interprets TVET data effectively",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": 4
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Evaluates effectiveness and impact of DBTA programmes",
+        "weight": 0.04,
+        "self_rating": null,
+        "supervisor_rating": 4
+      },
+      {
+        "area": null,
+        "area_weight": null,
+        "indicator": "Generates evidence-based recommendations for improvement",
+        "weight": 0.03,
+        "self_rating": null,
+        "supervisor_rating": 4
+      }
+    ],
+    "section_b_c": [
+      {
+        "competency": "Research methodology skills",
+        "weight": 0.04,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Data analysis and interpretation",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Technical writing and publication skills",
+        "weight": 0.03,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Programme design and curriculum development",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": 3
+      },
+      {
+        "competency": "Innovation and strategic thinking",
+        "weight": 0.02,
+        "staff_rating": null,
+        "supervisor_score": 4
+      },
+      {
+        "competency": "Presentation and communication skills",
+        "weight": 0.01,
+        "staff_rating": null,
+        "supervisor_score": 4
+      }
+    ],
+    "section_d": [
+      {
+        "area": "Provides clear direction and expectations for assignments",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates project priorities and organizational goals effectively",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Makes timely decisions to support project implementation",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides guidance when challenges arise",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Communicates information in a timely and clear manner",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Creates an environment where staff can share ideas and concerns",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides constructive feedback on performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Maintains effective coordination between team members and stakeholders",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides coaching and mentorship to improve staff performance",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Supports staff capacity building and professional growth",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Provides adequate resources/tools required to perform duties",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Encourages innovation, learning and continuous improvement",
+        "weight": 0.05,
+        "rating": null
+      },
+      {
+        "area": "Sets realistic work objectives and priorities",
+        "weight": 0.0375,
+        "rating": null
+      }
+    ]
+  }
+}

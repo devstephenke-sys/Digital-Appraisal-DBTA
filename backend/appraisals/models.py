@@ -220,3 +220,22 @@ class SupervisorEvaluationRating(models.Model):
 
     def __str__(self):
         return f"{self.evaluation.supervisor.get_full_name()} - {self.assessment_area}"
+
+
+# Development Plan: Auto-generated from appraisal results
+class DevelopmentPlan(models.Model):
+    appraisal = models.OneToOneField(Appraisal, on_delete=models.CASCADE, related_name='development_plan')
+    strengths = models.TextField(blank=True)
+    areas_for_improvement = models.TextField(blank=True)
+    development_goals = models.JSONField(default=list)  # List of goals with deadlines
+    recommended_training = models.JSONField(default=list)  # List of training resources
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['appraisal']),
+        ]
+
+    def __str__(self):
+        return f"Development Plan for {self.appraisal.employee.get_full_name()}"
