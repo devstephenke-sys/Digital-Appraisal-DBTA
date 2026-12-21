@@ -2,7 +2,7 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from .views import (
     AppraisalCycleViewSet, AppraisalViewSet, EmployeeRatingViewSet,
-    SupervisorRatingViewSet, CommentViewSet, SupervisorEvaluationViewSet
+    SupervisorRatingViewSet, CommentViewSet, SupervisorEvaluationViewSet, DevelopmentPlanViewSet
 )
 
 router = DefaultRouter()
@@ -12,6 +12,7 @@ router.register(r'employee-ratings', EmployeeRatingViewSet, basename='employeera
 router.register(r'supervisor-ratings', SupervisorRatingViewSet, basename='supervisorrating')
 router.register(r'comments', CommentViewSet, basename='comment')
 router.register(r'supervisor-evaluations', SupervisorEvaluationViewSet, basename='supervisorevaluation')
+router.register(r'development-plans', DevelopmentPlanViewSet, basename='developmentplan')
 
 urlpatterns = [
     path('', include(router.urls)),

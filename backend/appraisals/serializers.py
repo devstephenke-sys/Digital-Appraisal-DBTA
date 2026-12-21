@@ -2,7 +2,7 @@ from rest_framework import serializers
 from django.contrib.auth.models import User
 from .models import (
     AppraisalCycle, Appraisal, EmployeeRating, SupervisorRating,
-    SectionResult, FinalScore, Comment, SupervisorEvaluation, SupervisorEvaluationRating
+    SectionResult, FinalScore, Comment, SupervisorEvaluation, SupervisorEvaluationRating, DevelopmentPlan
 )
 from templates.models import TemplateVersion, Section, PerformanceIndicator
 from users.serializers import UserSerializer
@@ -145,6 +145,20 @@ class SupervisorEvaluationSerializer(serializers.ModelSerializer):
             'created_at', 'updated_at', 'ratings'
         ]
         read_only_fields = ['created_at', 'updated_at', 'submitted_at']
+
+
+class DevelopmentPlanSerializer(serializers.ModelSerializer):
+    employee_name = serializers.CharField(source='appraisal.employee.get_full_name', read_only=True)
+    cycle_name = serializers.CharField(source='appraisal.cycle.name', read_only=True)
+    
+    class Meta:
+        model = DevelopmentPlan
+        fields = [
+            'id', 'appraisal', 'employee_name', 'cycle_name',
+            'strengths', 'areas_for_improvement', 'development_goals',
+            'recommended_training', 'created_at', 'updated_at'
+        ]
+        read_only_fields = ['created_at', 'updated_at']
 
 
 class DashboardStatsSerializer(serializers.Serializer):

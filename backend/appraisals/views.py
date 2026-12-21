@@ -6,15 +6,16 @@ from django.utils import timezone
 from django.contrib.auth.models import User
 from .models import (
     AppraisalCycle, Appraisal, EmployeeRating, SupervisorRating,
-    SectionResult, FinalScore, Comment, SupervisorEvaluation, SupervisorEvaluationRating
+    SectionResult, FinalScore, Comment, SupervisorEvaluation, SupervisorEvaluationRating, DevelopmentPlan
 )
 from .serializers import (
     AppraisalCycleSerializer, AppraisalSerializer, AppraisalListSerializer,
     EmployeeRatingSerializer, SupervisorRatingSerializer, CommentSerializer,
     SupervisorEvaluationSerializer, SupervisorEvaluationRatingSerializer,
-    DashboardStatsSerializer, SupervisorWorkloadSerializer
+    DashboardStatsSerializer, SupervisorWorkloadSerializer, DevelopmentPlanSerializer
 )
 from .services import ScoringEngine
+from .services.development_plan import DevelopmentPlanGenerator
 from templates.models import TemplateVersion, Section, PerformanceIndicator
 from users.permissions import IsDirector, IsOwnerOrSupervisorOrDirector, IsOwner, IsSupervisorOfEmployee
 from audit.services import AuditService
@@ -251,6 +252,9 @@ class AppraisalViewSet(viewsets.ModelViewSet):
         ]
         appraisal.save()
         
+        # Auto-generate development plan
+        DevelopmentPlanGenerator.generate_for_appraisal(appraisal)
+        
         # Log audit event
         AuditService.log_event(
             actor=request.user,
@@ -457,3 +461,41 @@ class SupervisorEvaluationViewSet(viewsets.ModelViewSet):
     
     def perform_create(self, serializer):
         serializer.save(evaluator=self.request.user)
+
+
+class DevelopmentPlanViewSet(viewsets.ModelViewSet):
+    serializer_class = DevelopmentPlanSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    
+    def get_queryset(self):
+        user = self.request.user
+        queryset = DevelopmentPlan.objects.select_related('appraisal__employee', 'appraisal__cycle')
+        
+        # Directors can see all development plans
+        if user.is_superuser or (hasattr(user, 'profile') and user.profile.job_role and user.profile.job_role.name.upper() == 'DIRECTOR'):
+            return queryset
+        
+        # Supervisors can see development plans of their assigned employees
+        if hasattr(user, 'profile') and user.profile.job_role and user.profile.job_role.name.upper() == 'SUPERVISOR':
+            return queryset.filter(appraisal__supervisor=user)
+        
+        # Employees can only see their own development plans
+        return queryset.filter(appraisal__employee=user)
+    
+    @action(detail=True, methods=['post'])
+    def generate(self, request, pk=None):
+        """Auto-generate development plan from appraisal results"""
+        development_plan = self.get_object()
+        appraisal = development_plan.appraisal
+        
+        # Generate the plan
+        generated_plan = DevelopmentPlanGenerator.generate_for_appraisal(appraisal)
+        
+        if generated_plan:
+            serializer = self.get_serializer(generated_plan)
+            return Response(serializer.data)
+        else:
+            return Response(
+                {'detail': 'Cannot generate development plan - appraisal not finalized'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
